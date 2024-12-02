@@ -1,0 +1,19 @@
+<!doctype html>
+
+<html lang="en">
+    <head>
+        <title>Users Page - @yield('title')</title>
+    </head>
+
+    <body>
+        <h1>Users page - @yield('title')</h1>
+
+        <div>
+            @yield('content')
+        </div>
+
+    </body>
+</html>
+
+
+

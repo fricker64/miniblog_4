@@ -1,3 +1,17 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+.small-list {
+    font-size: 0.875em; /* Smaller font size */
+    margin-left: 1.5em; /* Optional: Indent the list slightly */
+}
+
+.small-list a {
+    text-decoration: none; /* Optional: Remove underline from links */
+    color: #007bff; /* Optional: Change link color */
+}
+
+.small-list a:hover {
+    text-decoration: underline; /* Optional: Add underline on hover */
+}

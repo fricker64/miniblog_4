@@ -35,10 +35,11 @@ class UserController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show($id)
     {
-        $user = User::findOrFail($id);
-        return view('users.show', ['user'=>$user]);
+        $user = User::withCount('posts')->withCount('likes')->findOrFail($id);
+
+        return view('users.show', compact('user'));
     }
 
     /**
