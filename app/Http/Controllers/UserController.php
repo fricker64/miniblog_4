@@ -12,7 +12,7 @@ class UserController extends Controller
      */
     public function index()
     {
-        $users = User::all();
+        $users = User::paginate(15);
         return view('users.index', ['users'=>$users]);
     }
 
@@ -21,7 +21,7 @@ class UserController extends Controller
      */
     public function create()
     {
-        //
+        return view('users.create');
     }
 
     /**
@@ -29,7 +29,24 @@ class UserController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        // Validate the request data
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'password' => 'required|string|min:6',
+            'email' => 'required|email|unique:users',
+            'dob' => 'required|date',
+        ]);
+
+        // Create a new user
+        User::create([
+            'name' => $request->name,
+            'password' => bcrypt($request->password), // Encrypt the password
+            'email' => $request->email,
+            'dob' => $request->dob,
+        ]);
+
+        // Redirect to the Users Index page
+        return redirect()->route('users.index')->with('success', 'User created successfully!');
     }
 
     /**
