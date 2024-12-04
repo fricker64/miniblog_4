@@ -2,67 +2,157 @@
 @tailwind components;
 @tailwind utilities;
 
-.small-list {
-    font-size: 0.875em; /* Smaller font size */
-    margin-left: 1.5em; /* Optional: Indent the list slightly */
+
+/* Global Styles */
+body {
+    background-color: #2e2e2e; /* Dark Ash Gray Background */
+    color: #2d2d2d; /* Light gray text for contrast */
 }
 
-.small-list a {
-    text-decoration: none; /* Optional: Remove underline from links */
-    color: #007bff; /* Optional: Change link color */
+/* Navbar */
+.navbar {
+    background-color: #fbbf24; /* Mustard Yellow */
+    color: white;
+    padding: 1rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
-.small-list a:hover {
-    text-decoration: underline; /* Optional: Add underline on hover */
-}
-
-/* Styles for the form */
-form {
-    max-width: 500px;
+.navbar-container {
+    max-width: 1200px;
     margin: 0 auto;
-    padding: 20px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    background-color: #f9f9f9;
+    padding: 0 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
-form div {
-    margin-bottom: 15px;
-}
-
-label {
-    display: block;
+.navbar-title {
+    font-size: 1.5rem;
     font-weight: bold;
-    margin-bottom: 5px;
+    text-decoration: none;
+    color: #2d2d2d; /* Mustard Yellow */
 }
 
-input {
-    width: 100%;
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-}
-
-button {
+/* Button */
+.btn {
     padding: 10px 20px;
-    background-color: #007bff;
+    background-color: #cdbd2e; /* Mustard Yellow */
     color: white;
     border: none;
     border-radius: 4px;
     cursor: pointer;
 }
 
-button:hover {
-    background-color: #0056b3;
+.btn:hover {
+    background-color: #ffc107; /* Slightly darker yellow on hover */
 }
 
-a {
-    display: inline-block;
-    margin-top: 10px;
+/* Styling for a dark form */
+.form-container {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #333;
+    border-radius: 8px;
+    border: 1px solid #555;
+}
+
+.form-input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #444;
+    border-radius: 4px;
+    background-color: #555;
+    color: #f0f0f0;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #ffeb3b;
+}
+
+/* Links Styling */
+.link {
     text-decoration: none;
-    color: #007bff;
+    color: #ffeb3b; /* Mustard Yellow */
+    margin-top: 10px;
 }
 
-a:hover {
+
+.link:hover {
     text-decoration: underline;
+    color: #ffc107;
+}
+
+/* Dark Background for General Section */
+.bg-dark {
+    background-color: #2d2d2d; /* Dark Gray */
+    color: white; /* White text on dark background */
+    min-height: 100vh; /* Full screen height */
+}
+
+/* Dark List Styling */
+.list-dark {
+    background-color: #3a3a3a; /* Darker gray for the list */
+    border-radius: 8px; /* Rounded corners */
+}
+
+.list-dark li {
+    border-bottom: 1px solid #555; /* Light border between items */
+    padding: 10px;
+}
+
+.list-dark a {
+    color: #ffeb3b; /* Mustard Yellow for links */
+}
+
+.list-dark a:hover {
+    color: #ffc107; /* Slightly darker yellow on hover */
+}
+
+/* Styling for the Button */
+.btn {
+    padding: 10px 20px;
+    background-color: #ffeb3b; /* Mustard Yellow Button */
+    color: black;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: #ffc107; /* Slightly darker yellow on hover */
+}
+
+/* Styling for User Details Page */
+.user-details {
+    max-width: 4xl;
+    margin: 0 auto;
+    padding: 30px;
+    background-color: #333;
+    color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.user-details h2 {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #ffeb3b;
+}
+
+.user-details ul {
+    margin-top: 20px;
+}
+
+.user-details li {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.1rem;
+    padding: 8px;
+    border-bottom: 1px solid #444;
+}
+
+.user-details li span {
+    color: #ccc;
 }
