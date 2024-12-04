@@ -75,16 +75,18 @@ class UserFactory extends Factory
     {
         return $this->afterCreating(function (\App\Models\User $user) use ($count) {
             
-            // Create likes for random posts or comments
-            for ($i = 0; $i < $count; $i++) {
-                $likeable = $this->faker->randomElement([Post::class, Comment::class]);
-                
-                Like::factory()->create([
-                    'user_id' => $user->id,
-                    'likeable_id' => $likeable::inRandomOrder()->first()->id,
-                    'likeable_type' => $likeable,
-                ]);
-            }
+            return $this->afterCreating(function (\App\Models\Posts $post) use ($count) {
+                // Create likes for random posts or comments
+                for ($i = 0; $i < $count; $i++) {
+                    $likeable = $this->faker->randomElement([Post::class, Comment::class]);
+                    
+                    Like::factory()->create([
+                        'user_id' => $user->id,
+                        'likeable_id' => $likeable::inRandomOrder()->first()->id,
+                        'likeable_type' => $likeable,
+                    ]);
+                }
+            });
         });
     }
 
