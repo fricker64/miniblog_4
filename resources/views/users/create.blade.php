@@ -3,26 +3,28 @@
 @section('title', 'Create User')
 
 @section('content')
-    <h1>Create User</h1>
-    <form action="{{ route('users.store') }}" method="POST">
+<div class="bg-dark">
+    <h1 class="text-center text-3xl text-white">Create User</h1>
+    <form action="{{ route('users.store') }}" method="POST" class="form-container">
         @csrf
         <div>
-            <label for="name">name:</label>
-            <input type="text" id="name" name="name" required>
+            <label for="name" class="text-white">Name:</label>
+            <input type="text" id="name" name="name" class="form-input" required>
         </div>
         <div>
-            <label for="password">Password:</label>
-            <input type="password" id="password" name="password" required>
+            <label for="password" class="text-white">Password:</label>
+            <input type="password" id="password" name="password" class="form-input" required>
         </div>
         <div>
-            <label for="email">E-mail:</label>
-            <input type="email" id="email" name="email" required>
+            <label for="email" class="text-white">E-mail:</label>
+            <input type="email" id="email" name="email" class="form-input" required>
         </div>
         <div>
-            <label for="dob">Date of Birth:</label>
-            <input type="date" id="dob" name="dob" required>
+            <label for="dob" class="text-white">Date of Birth:</label>
+            <input type="date" id="dob" name="dob" class="form-input" required>
         </div>
-        <button type="submit">Submit</button>
-        <a href="{{ route('users.index') }}">Cancel</a>
+        <button type="submit" class="btn">Submit</button>
+        <a href="{{ route('users.index') }}" class="link">Cancel</a>
     </form>
+</div>
 @endsection
