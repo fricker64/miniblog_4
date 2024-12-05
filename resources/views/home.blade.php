@@ -12,12 +12,12 @@
             <ul class="py-4 list-dark">
                 @foreach($forums as $forum)
                     <div>
-                        <a href="{{ route('forum.posts.index', $forum->id) }}">{{ $forum->name }}</a>
+                        <a href="{{ route('forums.show', $forum->id) }}">{{ $forum->name }}</a>
                     </div>
                 @endforeach
             </ul>
             
-            <a href="{{ route('users.create') }}" class="btn mt-6">Create Forum</a>
+            <a href="{{ route('forums.create') }}" class="btn mt-6">Create Forum</a>
             {{ $forums->links() }}
         </div>
     </div>

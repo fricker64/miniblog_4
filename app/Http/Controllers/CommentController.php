@@ -10,6 +10,10 @@ class CommentController extends Controller
 {
     public function store(Request $request, Post $post)
     {
+        if (!auth()->check()) {
+            return redirect()->route('login');
+        }
+        
         $request->validate([
             'body' => 'required|string',
         ]);

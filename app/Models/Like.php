@@ -10,6 +10,9 @@ class Like extends Model
 
     use HasFactory;
 
+    // Allow mass-assignment for user_id and likeable_id, likeable_type
+    protected $fillable = ['user_id', 'likeable_id', 'likeable_type'];
+    
     // A like belongs to a user
     public function user()
     {

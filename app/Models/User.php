@@ -63,4 +63,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(Like::class);
     }
+    
+    public function hasLiked(Post $post)
+    {
+        return $this->likes()->where('likeable_id', $post->id)->where('likeable_type', Post::class)->exists();
+    }
 }

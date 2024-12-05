@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\CommentController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ForumController;
 use Illuminate\Support\Facades\Route;
@@ -12,10 +13,10 @@ require __DIR__.'/auth.php';
 // })->name('homepage');
 
 Route::get('/', [ForumController::class, 'index'])->name('homepage');
-Route::get('/forum/{forum}', [PostController::class, 'index'])->name('forum.posts.index');
+Route::get('/forum/{forum}', [ForumController::class, 'show'])->name('forums.show');
 Route::get('/posts/{post}', [PostController::class, 'show'])->name('posts.show');
 
-Route::post('/posts/{post}', [CommentController::class, 'store'])->name('comments.store');
+
 
 Route::get('/login', function(){
     return view('auth.login');
@@ -26,6 +27,19 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', function () {
         return view('dashboard');
     })->name('dashboard');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::post('/dashboard', [DashboardController::class, 'store'])->name('dashboard.store');
+
+
+    Route::get('/forums/create', [ForumController::class, 'create'])->name('forums.create');
+    Route::post('/forums', [ForumController::class, 'store'])->name('forums.store');    
+
+    Route::post('/posts/{post}', [CommentController::class, 'store'])->name('comments.store');
+    Route::get('/posts/create', [PostController::class, 'create'])->name('posts.create');
+    Route::post('/posts', [PostController::class, 'store'])->name('posts.store');
+    Route::post('/posts/{post}/like', [PostController::class, 'like'])->name('posts.like');
+
+
     Route::get('/profile', [ProfileController::class, 'show'])->name('profile.show');
     Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/profile/email', [ProfileController::class, 'updateEmail'])->name('profile.updateEmail');

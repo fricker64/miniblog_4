@@ -8,10 +8,29 @@
         <p>{{ $post->body }}</p>
         <p>
             By: {{ $post->user ? $post->user->name : 'NO USER' }} 
-            | Posted in: <a href="{{ route('forum.posts.index', $post->forum_id) }}">{{ $post->forum->name }}</a>
+            | Posted in: <a href="{{ route('forums.show', ['forum' => $post->forum_id]) }}">{{ $post->forum->name }}</a>
         </p>
         <p>Posted on: {{ $post->created_at->format('d M, Y') }}</p>
     </div>
+
+    <p>{{ $post->likes()->count() }} Likes</p>
+
+    <form action="{{ route('posts.like', $post->id) }}" method="POST">
+        @csrf
+        @auth
+            @if(auth()->user()->hasLiked($post))
+                <button type="submit" disabled>Liked - Thanks for showing support!</button>  <!-- Show "Liked" if already liked -->
+            @else
+                <button type="submit">Like</button>
+            @endif
+            @if(session('success'))
+                <div class="alert alert-success">{{ session('success') }}</div>
+            @endif
+            @if(session('error'))
+                <div class="alert alert-danger">{{ session('error') }}</div>
+            @endif
+        @endauth
+    </form>
 
     <!-- Comments Section -->
     <div class="comments-section mt-5">

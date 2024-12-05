@@ -1,17 +1,44 @@
-<x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
-            {{ __('Dashboard') }}
-        </h2>
-    </x-slot>
+<!-- resources/views/dashboard.blade.php -->
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 text-gray-900 dark:text-gray-100">
-                    {{ __("You're logged in!") }}
-                </div>
+@extends('layouts.app')
+
+@section('content')
+    <div class="container">
+        <h1>Dashboard</h1>
+
+        <!-- Display success message if any -->
+        @if(session('success'))
+            <div class="alert alert-success">
+                {{ session('success') }}
             </div>
-        </div>
+        @endif
+
+        <!-- Form to create a new post -->
+        <form method="POST" action="{{ route('dashboard.store') }}">
+            @csrf
+            <div class="form-group">
+                <label for="title">Post Title</label>
+                <input type="text" name="title" class="form-control" id="title" required>
+            </div>
+            <div class="form-group">
+                <label for="body">Post Body</label>
+                <textarea name="body" class="form-control" id="body" rows="4" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Create Post</button>
+        </form>
+
+        <hr>
+
+        <h2>Your Posts</h2>
+
+        <!-- Display the user's posts -->
+        @foreach($posts as $post)
+            <div class="post">
+                <h3>{{ $post->title }}</h3>
+                <p>{{ $post->body }}</p>
+                <p><small>Created at: {{ $post->created_at->toFormattedDateString() }}</small></p>
+            </div>
+            <hr>
+        @endforeach
     </div>
-</x-app-layout>
+@endsection
