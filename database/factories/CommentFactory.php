@@ -19,9 +19,9 @@ class CommentFactory extends Factory
     public function definition(): array
     {
         return [
-            'content' => $this->faker->sentence(),  // Random sentence for comment content
-            'user_id' => User::factory(),  // Associate with a new user
-            'post_id' => Post::factory(),  // Associate with a new post
+            'body' => $this->faker->sentence(),  // Random sentence for comment content
+            'user_id' => User::inRandomOrder()->first()->id,  // Associate with a new user
+            'post_id' => Post::inRandomOrder()->first()->id,  // Associate with a new post
         ];
     }
 }

@@ -1,18 +1,25 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\CommentController;
+use App\Http\Controllers\PostController;
+use App\Http\Controllers\ForumController;
 use Illuminate\Support\Facades\Route;
 require __DIR__.'/auth.php';
 
-Route::get('/', function () {
-    return view('home');
-})->name('homepage');
+// Route::get('/', function () {
+//     return view('home');
+// })->name('homepage');
+
+Route::get('/', [ForumController::class, 'index'])->name('homepage');
+Route::get('/forum/{forum}', [PostController::class, 'index'])->name('forum.posts.index');
+Route::get('/posts/{post}', [PostController::class, 'show'])->name('posts.show');
+
+Route::post('/posts/{post}', [CommentController::class, 'store'])->name('comments.store');
 
 Route::get('/login', function(){
     return view('auth.login');
 })->name('login');
-
-Route::get('/profile-test', [App\Http\Controllers\ProfileController::class, 'show']);
 
 
 Route::middleware('auth')->group(function () {

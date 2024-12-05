@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
 use App\Models\Post;
+use App\Models\User;
 use App\Models\Forum;
 
 class PostTableSeeder extends Seeder
@@ -13,10 +14,15 @@ class PostTableSeeder extends Seeder
      */
     public function run(): void
     {
-        // Create 20 posts and associate each with a random existing forum
-        Post::factory(20)->create([
-            'forum_id' => Forum::inRandomOrder()->first()->id, // Get a random existing forum
-        ]);
+        $users = User::all();
+        $forums = Forum::all();
+
+        foreach ($users as $user) {
+            // Assign each user between 1 and 5 posts, each linked to a random forum
+            Post::factory(rand(1, 5))->create([
+                'user_id' => $user->id,
+                'forum_id' => $forums->random()->id, // Assign a random existing forum
+            ]);
+        }
     }
 }
-
