@@ -14,7 +14,7 @@ class ProfileController extends Controller
     /**
      * Display the user's profile form.
      */
-    public function edit(Request $request): View
+    public function edit(Request $request)
     {
         // Return the current logged-in user's profile to edit.
         return view('profile.edit', [
@@ -23,9 +23,20 @@ class ProfileController extends Controller
     }
 
     /**
+     * Display the user's profile form.
+     */
+    public function show(Request $request)
+    {
+        // Return the current logged-in user's profile to edit.
+        return view('profile.show', [
+            'user' => $request->user(),
+        ]);
+    }
+
+    /**
      * Update the user's profile information.
      */
-    public function update(ProfileUpdateRequest $request): RedirectResponse
+    public function updateEmail(ProfileUpdateRequest $request): RedirectResponse
     {
         // Fill the user's details with the validated data
         $request->user()->fill($request->validated());
@@ -39,6 +50,23 @@ class ProfileController extends Controller
         $request->user()->save();
 
         // Redirect back to the profile edit page with a success message
+        return Redirect::route('profile.edit')->with('status', 'profile-updated');
+    }
+
+    public function updatePassword(Request $request): RedirectResponse
+    {
+        // Validate the input
+        $request->validate([
+            'current_password' => ['required', 'current_password'], // Verify current password
+            'password' => ['required', 'confirmed', 'min:5'], // New password rules
+        ]);
+
+        // Update the password
+        $user = $request->user();
+        $user->update([
+            'password' => bcrypt($request->password),
+        ]);
+
         return Redirect::route('profile.edit')->with('status', 'profile-updated');
     }
 
