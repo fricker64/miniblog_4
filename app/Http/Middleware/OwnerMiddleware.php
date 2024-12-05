@@ -15,6 +15,10 @@ class OwnerMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
+        if (Auth::user()->role !== 'owner') {
+            return redirect('/home');
+        }
+
         return $next($request);
     }
 }

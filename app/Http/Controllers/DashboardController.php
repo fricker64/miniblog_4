@@ -24,6 +24,11 @@ class DashboardController extends Controller
             'body' => 'required|string',
         ]);
 
+
+        // THIS NEEDS TO BE CHANGED
+        // THEY WONT CREATE POSTS HERE, BUT THEY SHOULD BE ABLE TO VIEW AND EDIT THEIR OWN POSTS
+        // ALSO VIEW LIKES N STUFF MAYBE IDK
+        
         // Create a new post for the authenticated user
         auth()->user()->posts()->create([
             'title' => $request->input('title'),

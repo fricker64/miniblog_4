@@ -34,6 +34,7 @@ class UserController extends Controller
             'password' => 'required|string|min:6',
             'email' => 'required|email|unique:users',
             'dob' => 'required|date',
+            'role' => 'required|in:admin,owner,user,guest', // Add validation for the role
         ]);
 
         // Create a new user
@@ -42,11 +43,13 @@ class UserController extends Controller
             'password' => bcrypt($request->password), // Encrypt the password
             'email' => $request->email,
             'dob' => $request->dob,
+            'role' => $request->role, // Store the selected role
         ]);
 
         // Redirect to the Users Index page
         return redirect()->route('users.index')->with('success', 'User created successfully!');
     }
+
 
     /**
      * Display the specified resource (for admins).

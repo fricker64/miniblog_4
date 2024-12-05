@@ -23,6 +23,15 @@
             <label for="dob" class="text-white">Date of Birth:</label>
             <input type="date" id="dob" name="dob" class="form-input" required>
         </div>
+        <div>
+            <label for="role" class="text-white">Role:</label>
+            <select id="role" name="role" class="form-input">
+                <option value="admin">Admin</option>
+                <option value="owner">Owner</option>
+                <option value="user" selected>User</option>
+                <option value="guest">Guest</option>
+            </select>
+        </div>
         <button type="submit" class="btn">Submit</button>
         <a href="{{ route('users.index') }}" class="link">Cancel</a>
     </form>

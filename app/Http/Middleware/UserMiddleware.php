@@ -15,6 +15,11 @@ class UserMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
+
+        if (Auth::user()->role !== 'user') {
+            return redirect('/home');
+        }
+
         return $next($request);
     }
 }
