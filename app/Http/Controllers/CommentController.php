@@ -49,11 +49,18 @@ class CommentController extends Controller
         // Update the comment
         $comment->body = $request->input('body');
         $comment->save();
+        
+        // Check if the request is AJAX
+        if ($request->ajax()) {
+            return response()->json([
+                'body' => $comment->body,
+            'commentId' => $comment->id,
+            ]);
+        }
 
-        // Return the updated comment data
-        return response()->json([
-            'body' => $comment->body,
-            'commentId' => $comment->id,  // Send the comment ID back to identify which comment was updated
-        ]);
-    }
+        // If it's not an AJAX request, redirect or return a view
+        return redirect()->route('posts.show', $comment->post_id)
+                        ->with('success', 'Comment updated successfully');
+        }
+
 }
