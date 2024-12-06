@@ -33,11 +33,15 @@ Route::middleware('auth')->group(function () {
     Route::get('/forums/create', [ForumController::class, 'create'])->name('forums.create');
     Route::post('/forums', [ForumController::class, 'store'])->name('forums.store');    
 
-    Route::post('/posts/{post}', [CommentController::class, 'store'])->name('comments.store');
-    Route::get('/posts/create', [PostController::class, 'create'])->name('posts.create');
+    Route::get('/posts/create/{forum}', [PostController::class, 'create'])->name('posts.create');
     Route::post('/posts', [PostController::class, 'store'])->name('posts.store');
+    Route::post('/posts/{post}', [CommentController::class, 'store'])->name('comments.store');
     Route::post('/posts/{post}/like', [PostController::class, 'like'])->name('posts.like');
+    Route::get('/posts/edit/{post}', [PostController::class, 'edit'])->name('posts.edit');
+    Route::put('/posts/update/{post}', [PostController::class, 'update'])->name('posts.update');
 
+    Route::get('/comments/edit/{comment}', [CommentController::class, 'edit'])->name('comments.edit');
+    Route::put('/comments/update/{comment}', [CommentController::class, 'update'])->name('comments.update');
 
     Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/profile/email', [ProfileController::class, 'updateEmail'])->name('profile.updateEmail');

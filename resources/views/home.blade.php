@@ -3,22 +3,33 @@
 @section('title', 'Homepage')
 
 @section('content')
-    <!-- Apply the dark background to the general section -->
-    <div class="bg-dark">
-        <div class="max-w-5xl mx-auto py-8">
-            <h1 class="text-5xl">Welcome to the Homepage!</h1>
+    <!-- Dark background for the section -->
+    <div class="bg-gray-800 text-white">
+        <div class="max-w-5xl mx-auto py-8 px-4">
+            <h1 class="text-4xl font-extrabold mb-6">Welcome to the Homepage!</h1>
             
-            <!-- Apply the dark list class -->
-            <ul class="py-4 list-dark">
+            <!-- Display list of forums with styling -->
+            <ul class="space-y-4">
                 @foreach($forums as $forum)
-                    <div>
-                        <a href="{{ route('forums.show', $forum->id) }}">{{ $forum->name }}</a>
-                    </div>
+                    <li class="bg-gray-700 p-4 rounded-lg shadow-md hover:bg-gray-600 transition">
+                        <a href="{{ route('forums.show', $forum->id) }}" class="text-xl font-semibold text-blue-400 hover:underline">
+                            {{ $forum->name }}
+                        </a>
+                    </li>
                 @endforeach
             </ul>
             
-            <a href="{{ route('forums.create') }}" class="btn mt-6">Create Forum</a>
-            {{ $forums->links() }}
+            <!-- Button to create a new forum -->
+            <div class="mt-6">
+                <a href="{{ route('forums.create') }}" class="bg-blue-500 text-white px-4 py-2 rounded-lg shadow-md hover:bg-blue-600 transition">
+                    Create Forum
+                </a>
+            </div>
+
+            <!-- Pagination for forums -->
+            <div class="mt-8">
+                {{ $forums->links() }}
+            </div>
         </div>
     </div>
 @endsection

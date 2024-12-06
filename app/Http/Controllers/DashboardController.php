@@ -9,12 +9,20 @@ class DashboardController extends Controller
 {
     public function index()
     {
-        // Retrieve posts for the authenticated user
-        $posts = auth()->user()->posts;
+        $user = auth()->user();
 
-        // Return the dashboard view with the posts
-        return view('dashboard', compact('posts'));
+        // Fetch user's posts
+        $posts = $user->posts;
+
+        // Fetch user's comments
+        $comments = $user->comments;
+
+        // Fetch posts the user has liked
+        $likedPosts = Post::whereIn('id', $user->likes()->pluck('likeable_id'))->get();
+
+        return view('dashboard', compact('posts', 'comments', 'likedPosts'));
     }
+
 
     public function store(Request $request)
     {
@@ -28,7 +36,7 @@ class DashboardController extends Controller
         // THIS NEEDS TO BE CHANGED
         // THEY WONT CREATE POSTS HERE, BUT THEY SHOULD BE ABLE TO VIEW AND EDIT THEIR OWN POSTS
         // ALSO VIEW LIKES N STUFF MAYBE IDK
-        
+
         // Create a new post for the authenticated user
         auth()->user()->posts()->create([
             'title' => $request->input('title'),

@@ -1,44 +1,71 @@
-<!-- resources/views/dashboard.blade.php -->
-
 @extends('layouts.app')
 
 @section('content')
-    <div class="container">
-        <h1>Dashboard</h1>
+    <div class="container mx-auto my-5 px-4">
+        <h1 class="text-3xl font-semibold mb-4">Dashboard</h1>
 
         <!-- Display success message if any -->
         @if(session('success'))
-            <div class="alert alert-success">
+            <div class="alert alert-success mb-4 text-green-600">
                 {{ session('success') }}
             </div>
         @endif
 
-        <!-- Form to create a new post -->
-        <form method="POST" action="{{ route('dashboard.store') }}">
-            @csrf
-            <div class="form-group">
-                <label for="title">Post Title</label>
-                <input type="text" name="title" class="form-control" id="title" required>
-            </div>
-            <div class="form-group">
-                <label for="body">Post Body</label>
-                <textarea name="body" class="form-control" id="body" rows="4" required></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary">Create Post</button>
-        </form>
+        <hr class="my-6">
 
-        <hr>
-
-        <h2>Your Posts</h2>
-
-        <!-- Display the user's posts -->
+        <!-- User's Posts Section -->
+        <h2 class="text-2xl font-semibold mb-4">Your Posts</h2>
         @foreach($posts as $post)
-            <div class="post">
-                <h3>{{ $post->title }}</h3>
-                <p>{{ $post->body }}</p>
-                <p><small>Created at: {{ $post->created_at->toFormattedDateString() }}</small></p>
+            <div class="post bg-white p-4 border rounded-lg shadow-sm mb-4 flex items-center justify-between">
+                <!-- Left Side: Post Details -->
+                <div class="w-3/4">
+                    <h3 class="text-xl font-bold mb-2">{{ $post->title }}</h3>
+                    <p class="text-gray-700">{{ $post->body }}</p>
+                    <p class="text-sm text-gray-500 mt-2">
+                        Created at: {{ $post->created_at->toFormattedDateString() }} 
+                        | <a href="{{ route('posts.show', $post->id) }}" class="text-blue-600 hover:underline">View Post</a>
+                        | <a href="{{ route('posts.edit', $post->id) }}" class="text-blue-600 hover:underline">Edit Post</a>
+                    </p>
+                </div>
+
+                <!-- Right Side: Post Photo -->
+                @if($post->photo_path)
+                    <div class="w-1/4 ml-4">
+                        <img src="{{ asset('storage/' . $post->photo_path) }}" alt="Post Image" class="w-full h-64 object-cover rounded-lg shadow-sm">
+                    </div>
+                @endif
             </div>
-            <hr>
+        @endforeach
+
+
+        <hr class="my-6">
+
+        <!-- User's Comments Section -->
+        <h2 class="text-2xl font-semibold mb-4">Your Comments</h2>
+        @foreach($comments as $comment)
+            <div class="comment bg-white p-4 border rounded-lg shadow-sm mb-4">
+                <p class="text-gray-700">{{ $comment->body }}</p>
+                <p class="text-sm text-gray-500 mt-2">
+                    On: <a href="{{ route('posts.show', $comment->post->id) }}" class="text-blue-600 hover:underline">{{ $comment->post->title }}</a>
+                    | Posted on: {{ $comment->created_at->toFormattedDateString() }}
+                    | <a href="{{ route('comments.edit', $comment->id) }}" class="text-blue-600 hover:underline">Edit Comment</a>
+                </p>
+            </div>
+        @endforeach
+
+        <hr class="my-6">
+
+        <!-- User's Liked Posts Section -->
+        <h2 class="text-2xl font-semibold mb-4">Your Liked Posts</h2>
+        @foreach($likedPosts as $post)
+            <div class="liked-post bg-white p-4 border rounded-lg shadow-sm mb-4">
+                <h3 class="text-xl font-bold mb-2">{{ $post->title }}</h3>
+                <p class="text-gray-700">{{ $post->body }}</p>
+                <p class="text-sm text-gray-500 mt-2">
+                    Liked on: {{ $post->likes()->where('user_id', auth()->user()->id)->first()->created_at->toFormattedDateString() }} 
+                    | <a href="{{ route('posts.show', $post->id) }}" class="text-blue-600 hover:underline">View Post</a>
+                </p>
+            </div>
         @endforeach
     </div>
 @endsection

@@ -17,7 +17,7 @@
         <!-- Footer -->
         <footer class="bg-gray-800 text-white py-4">
             <div class="container mx-auto text-center">
-                <p>&copy; 2024 Your Application Name. All rights reserved.</p>
+                <p>&copy; 2024 Retro Collectors Forum, have a great day!</p>
             </div>
         </footer>
     </body>
