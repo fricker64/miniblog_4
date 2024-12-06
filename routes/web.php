@@ -41,7 +41,7 @@ Route::middleware('auth')->group(function () {
     Route::put('/posts/update/{post}', [PostController::class, 'update'])->name('posts.update');
 
     Route::get('/comments/edit/{comment}', [CommentController::class, 'edit'])->name('comments.edit');
-    Route::put('/comments/update/{comment}', [CommentController::class, 'update'])->name('comments.update');
+    Route::put('/comments/{comment}', [CommentController::class, 'update'])->name('comments.update');
 
     Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/profile/email', [ProfileController::class, 'updateEmail'])->name('profile.updateEmail');

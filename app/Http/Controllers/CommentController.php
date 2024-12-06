@@ -43,20 +43,17 @@ class CommentController extends Controller
     {
         // Validate the input
         $request->validate([
-            'body' => 'required|string',
+            'body' => 'required|string|max:1000',
         ]);
 
-        // Check if the user owns the comment
-        if ($comment->user_id != auth()->id()) {
-            return redirect()->route('posts.show', $comment->post_id)->with('error', 'You are not authorized to update this comment.');
-        }
-
-        // Update the comment body
-        $comment->body = $request->body;
+        // Update the comment
+        $comment->body = $request->input('body');
         $comment->save();
 
-        return redirect()->route('posts.show', $comment->post_id)->with('success', 'Comment updated successfully!');
+        // Return the updated comment data
+        return response()->json([
+            'body' => $comment->body,
+            'commentId' => $comment->id,  // Send the comment ID back to identify which comment was updated
+        ]);
     }
-
-
 }

@@ -12,7 +12,6 @@
             <img src="{{ asset('storage/' . $post->photo_path) }}" alt="Post Image" class="w-96 h-64 object-cover mb-4 rounded-lg shadow-sm">
         @endif
 
-
         <p class="text-sm text-gray-500">
             By: <a href="{{ route('profile.show', $post->user->id) }}" class="text-blue-600 hover:underline">{{ $post->user->name }}</a>
             | Posted in: <a href="{{ route('forums.show', ['forum' => $post->forum_id]) }}" class="text-blue-600 hover:underline">{{ $post->forum->name }}</a>
@@ -31,12 +30,6 @@
                 @else
                     <button type="submit" class="bg-blue-600 text-white py-2 px-4 rounded-lg w-full mt-2 hover:bg-blue-700">Like</button>
                 @endif
-                @if(session('success'))
-                    <div class="alert alert-success text-green-600 mt-3">{{ session('success') }}</div>
-                @endif
-                @if(session('error'))
-                    <div class="alert alert-danger text-red-600 mt-3">{{ session('error') }}</div>
-                @endif
             @endauth
         </form>
     </div>
@@ -45,23 +38,41 @@
     <div class="comments-section mt-5">
         <h3 class="text-xl font-semibold mb-4">Comments ({{ $post->comments->count() }})</h3>
 
-        <!-- List of Comments -->
-        @if($post->comments->isNotEmpty())
-            @foreach($post->comments as $comment)
-                <div class="comment bg-white p-4 border rounded-lg shadow-sm my-4">
-                    <p class="text-gray-700">{{ $comment->body }}</p>
-                    <p class="text-sm text-gray-500">By: <a href="{{ route('profile.show', $comment->user->id) }}" class="text-blue-600 hover:underline">{{ $comment->user->name }}</a></p>
-                    <p class="text-xs text-gray-400"><small>Posted on: {{ $comment->created_at->format('d M, Y H:i') }}</small></p>
+        @foreach($post->comments as $comment)
+            <!-- Comment Section -->
+            <div id="comment-{{ $comment->id }}" class="comment bg-white p-4 border rounded-lg shadow-sm my-4">
+                <!-- Comment Body (This will be updated via AJAX) -->
+                <p id="comment-body-{{ $comment->id }}" class="text-gray-700 comment-body">{{ $comment->body }}</p>
 
-                    @if(auth()->id() == $comment->user_id)
-                        <a href="{{ route('comments.edit', $comment->id) }}" class="text-blue-600 hover:underline">Edit</a>
-                    @endif
+                <!-- Comment Information -->
+                <p class="text-sm text-gray-500">By: <a href="{{ route('profile.show', $comment->user->id) }}" class="text-blue-600 hover:underline">{{ $comment->user->name }}</a></p>
+                <p class="text-xs text-gray-400"><small>Posted on: {{ $comment->created_at->format('d M, Y H:i') }}</small></p>
+
+                <!-- Edit Button (Triggers Modal) -->
+                @if(auth()->id() == $comment->user_id)
+                    <button class="edit-comment-btn text-blue-600 hover:underline" data-id="{{ $comment->id }}">Edit</button>
+                @endif
+            </div>
+
+            <!-- Modal Container -->
+            <div id="edit-comment-modal-{{ $comment->id }}" class="fixed inset-0 flex items-center justify-center z-50 hidden bg-gray-900 bg-opacity-50">
+                <div class="bg-white rounded-lg p-6 w-96">
+                    <h4 class="text-lg font-semibold mb-4">Edit Comment</h4>
+                    <!-- Edit Form -->
+                    <form class="update-comment-form" data-comment-id="{{ $comment->id }}" method="POST">
+                        @csrf
+                        @method('PUT') <!-- Method spoofing for PUT request -->
+                        <textarea name="body" id="comment-text-{{ $comment->id }}" class="form-control mt-2 p-2 w-full border border-gray-300 rounded-lg" rows="4">{{ old('body', $comment->body) }}</textarea>
+                        <button type="submit" class="bg-blue-600 text-white py-2 px-4 rounded-lg mt-4 hover:bg-blue-700">Update Comment</button>
+                    </form>
+                    <!-- Close Modal Button -->
+                    <button class="mt-4 text-gray-500 hover:text-gray-700" onclick="closeModal({{ $comment->id }})">Close</button>
                 </div>
-            @endforeach
-        @else
-            <p>No comments yet.</p>
-        @endif
+            </div>
+
+        @endforeach
     </div>
+
 
     <!-- Add Comment Form -->
     <div class="add-comment mt-5 bg-white p-6 rounded-lg shadow-lg">
@@ -76,4 +87,5 @@
         </form>
     </div>
 </div>
+
 @endsection
