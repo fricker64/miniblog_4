@@ -21,6 +21,10 @@ class PostTableSeeder extends Seeder
             // Assign each user between 1 and 5 posts, each linked to a random forum
             Post::factory(rand(1, 5))->create([
                 'user_id' => $user->id,
+            
+            
+                // each user only posts to one forum, not deep but fixable
+
                 'forum_id' => $forums->random()->id, // Assign a random existing forum
             ]);
         }

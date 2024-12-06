@@ -12,8 +12,8 @@ class RoleMiddleware
     {
         $user = Auth::user();
 
-        // Check if the user has the required role
-        if (!$user || $user->role !== $role) {
+        // Ensure the user has the required role
+        if (!$user || !in_array($role, explode(',', $user->role))) {
             return redirect('/home'); // Redirect if the user doesn't have the role
         }
 

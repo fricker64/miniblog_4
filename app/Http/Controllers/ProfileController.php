@@ -8,6 +8,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\View\View;
+use Illuminate\Support\Facades\Hash;
+use App\Models\User;
 
 class ProfileController extends Controller
 {
@@ -25,13 +27,17 @@ class ProfileController extends Controller
     /**
      * Display the user's profile form.
      */
-    public function show(Request $request)
+    public function show($id)
     {
-        // Return the current logged-in user's profile to edit.
+        // Retrieve the user by the ID
+        $user = User::findOrFail($id);
+
+        // Return the profile view with the specific user
         return view('profile.show', [
-            'user' => $request->user(),
+            'user' => $user,
         ]);
     }
+
 
     /**
      * Update the user's profile information.
@@ -64,7 +70,7 @@ class ProfileController extends Controller
         // Update the password
         $user = $request->user();
         $user->update([
-            'password' => bcrypt($request->password),
+            'password' => Hash::make($request->password),
         ]);
 
         return Redirect::route('profile.edit')->with('status', 'profile-updated');

@@ -46,9 +46,11 @@
         </div>
     </div>
 
-    <a href="{{ route('profile.edit') }}" class="inline-flex items-center px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-md shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
-        Edit Profile
-    </a>
+    @if (Auth::id() == $user->id)
+        <a href="{{ route('profile.edit') }}" class="inline-flex items-center px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-md shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+            Edit Profile
+        </a>
+    @endif
 
     {{-- <!-- Actions Section -->
     <div class="mt-6 flex space-x-4">

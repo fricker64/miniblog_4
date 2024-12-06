@@ -17,13 +17,12 @@ Route::get('/forum/{forum}', [ForumController::class, 'show'])->name('forums.sho
 Route::get('/posts/{post}', [PostController::class, 'show'])->name('posts.show');
 
 
-
 Route::get('/login', function(){
     return view('auth.login');
 })->name('login');
 
 
-Route::middleware('auth', 'role:user')->group(function () {
+Route::middleware('auth')->group(function () {
     Route::get('/dashboard', function () {
         return view('dashboard');
     })->name('dashboard');
@@ -40,20 +39,23 @@ Route::middleware('auth', 'role:user')->group(function () {
     Route::post('/posts/{post}/like', [PostController::class, 'like'])->name('posts.like');
 
 
-    Route::get('/profile', [ProfileController::class, 'show'])->name('profile.show');
     Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/profile/email', [ProfileController::class, 'updateEmail'])->name('profile.updateEmail');
     Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.updatePassword');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    Route::get('/profile/{id}', [ProfileController::class, 'show'])->name('profile.show');
 });
 
 
 use App\Http\Controllers\UserController;
 
 /************  USER ROUTES *************/
-Route::middleware('auth', 'admin')->group(function () {
+Route::middleware(['auth'])->group(function () {
     Route::get('/users', [UserController::class, 'index'])->name('users.index');
     Route::get('/users/create', [UserController::class, 'create'])->name('users.create');
     Route::post('users', [UserController::class, 'store'])->name('users.store');
     Route::get('/users/{id}', [UserController::class, 'show'])->name('users.show');
 });
+// Route::middleware('auth', 'role:admin')->group(function () {
+    
+// });

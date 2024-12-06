@@ -13,6 +13,6 @@ class LikeTableSeeder extends Seeder
      */
     public function run(): void
     {
-        Like::factory(20)->create();  // Create 100 likes with fake data, associated with users, posts, and comments
+        Like::factory(20)->create();  // Create 20 likes with fake data, associated with users, posts, and comments
     }
 }

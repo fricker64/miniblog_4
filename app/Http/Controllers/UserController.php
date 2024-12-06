@@ -3,6 +3,7 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 
 class UserController extends Controller
 {
@@ -34,16 +35,18 @@ class UserController extends Controller
             'password' => 'required|string|min:6',
             'email' => 'required|email|unique:users',
             'dob' => 'required|date',
-            'role' => 'required|in:admin,owner,user,guest', // Add validation for the role
+            //'role' => 'sometimes|in:admin,owner,user,guest',  
         ]);
+
+        //$role = $request->role ?? 'user'; // default role
 
         // Create a new user
         User::create([
             'name' => $request->name,
-            'password' => bcrypt($request->password), // Encrypt the password
+            'password' => Hash::make($request->password), // Encrypt the password
             'email' => $request->email,
             'dob' => $request->dob,
-            'role' => $request->role, // Store the selected role
+            //'role' => $request->role, // Store the selected role
         ]);
 
         // Redirect to the Users Index page

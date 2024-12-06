@@ -15,7 +15,7 @@ class ForumController extends Controller
     public function show(Forum $forum, Request $request)
     {
         $sortBy = $request->query('sort_by', 'created_at');
-        $posts = $forum->posts()->orderBy($sortBy, 'desc')->get();
+        $posts = $forum->posts()->orderBy($sortBy, 'desc')->paginate(10);
         return view('forums.show', compact('forum','posts'));
     }
 
