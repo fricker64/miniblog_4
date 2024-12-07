@@ -75,17 +75,15 @@
 
 
     <!-- Add Comment Form -->
-    <div class="add-comment mt-5 bg-white p-6 rounded-lg shadow-lg">
-        <h3 class="text-xl font-semibold mb-4">Add a Comment</h3>
-        <form action="{{ route('comments.store', $post->id) }}" method="POST">
-            @csrf
-            <div class="form-group mb-4">
-                <label for="body" class="block text-sm font-medium text-gray-700">Comment:</label>
-                <textarea name="body" id="body" class="form-control mt-2 p-2 w-full border border-gray-300 rounded-lg" rows="4" required></textarea>
-            </div>
-            <button type="submit" class="bg-blue-600 text-white py-2 px-4 rounded-lg w-full hover:bg-blue-700">Post Comment</button>
-        </form>
-    </div>
+    <form id="add-comment-form" action="{{ route('comments.store', $post) }}" method="POST">
+        @csrf
+        <input type="hidden" name="post_id" value="{{ $post->id }}">
+        <div class="form-group mb-4">
+            <label for="body" class="block text-sm font-medium text-gray-700">Comment:</label>
+            <textarea name="body" id="body" class="form-control mt-2 p-2 w-full border border-gray-300 rounded-lg" rows="4" required></textarea>
+        </div>
+        <button type="submit" class="bg-blue-600 text-white py-2 px-4 rounded-lg w-full hover:bg-blue-700">Post Comment</button>
+    </form>
 </div>
 
 @endsection

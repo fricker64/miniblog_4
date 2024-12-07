@@ -11,20 +11,31 @@ class CommentController extends Controller
     public function store(Request $request, Post $post)
     {
         if (!auth()->check()) {
-            return redirect()->route('login');
+            abort(401, 'Unauthorized');
         }
 
         $request->validate([
-            'body' => 'required|string',
+            'body' => 'required|string|min:5',
         ]);
 
-        $comment = new Comment();
-        $comment->body = $request->body;
-        $comment->user_id = auth()->id(); // Assumes user is logged in
-        $comment->post_id = $post->id;
-        $comment->save();
+        $comment = $post->comments()->create([
+            'body' => $request->body,
+            'user_id' => auth()->id(),
+            'post_id' => $post->id,
+        ]);
 
-        return redirect()->route('posts.show', $post->id)->with('success', 'Comment added successfully!');
+        // dd($request->headers->all());
+    
+        if ($request->ajax()) {
+            
+            return response()->json([
+                'message' => 'Comment posted successfully',
+                'comment' => $comment->load('user'),
+                'is_owner' => $comment->user_id === auth()->id(),
+            ]);
+        }
+
+        return redirect()->back()->with('success', 'Comment posted successfully.');
     }
 
     

@@ -34,12 +34,12 @@ Route::middleware('auth')->group(function () {
     Route::post('/forums', [ForumController::class, 'store'])->name('forums.store');    
 
     Route::get('/posts/create/{forum}', [PostController::class, 'create'])->name('posts.create');
-    Route::post('/posts', [PostController::class, 'store'])->name('posts.store');
-    Route::post('/posts/{post}', [CommentController::class, 'store'])->name('comments.store');
-    Route::post('/posts/{post}/like', [PostController::class, 'like'])->name('posts.like');
     Route::get('/posts/edit/{post}', [PostController::class, 'edit'])->name('posts.edit');
+    Route::post('/posts', [PostController::class, 'store'])->name('posts.store');
+    Route::post('/posts/{post}/like', [PostController::class, 'like'])->name('posts.like');
     Route::put('/posts/update/{post}', [PostController::class, 'update'])->name('posts.update');
-
+    Route::post('/posts/{post}/comments', [CommentController::class, 'store'])->name('comments.store');
+    
     Route::get('/comments/edit/{comment}', [CommentController::class, 'edit'])->name('comments.edit');
     Route::put('/comments/{comment}', [CommentController::class, 'update'])->name('comments.update');
 
