@@ -21,14 +21,15 @@ Route::get('/login', function(){
     return view('auth.login');
 })->name('login');
 
+Route::get('/user/{user}', [DashboardController::class, 'show'])->name('user.dashboard');
+
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', function () {
         return view('dashboard');
     })->name('dashboard');
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::post('/dashboard', [DashboardController::class, 'store'])->name('dashboard.store');
-
-
+    
     Route::get('/forums/create', [ForumController::class, 'create'])->name('forums.create');
     Route::post('/forums', [ForumController::class, 'store'])->name('forums.store');    
 
@@ -57,12 +58,12 @@ Route::middleware('auth')->group(function () {
 use App\Http\Controllers\UserController;
 
 /************  USER ROUTES *************/
-Route::middleware(['auth'])->group(function () {
-    Route::get('/users', [UserController::class, 'index'])->name('users.index');
-    Route::get('/users/create', [UserController::class, 'create'])->name('users.create');
-    Route::post('users', [UserController::class, 'store'])->name('users.store');
-    Route::get('/users/{id}', [UserController::class, 'show'])->name('users.show');
-});
+// Route::middleware(['auth'])->group(function () {
+//     Route::get('/users', [UserController::class, 'index'])->name('users.index');
+//     Route::get('/users/create', [UserController::class, 'create'])->name('users.create');
+//     Route::post('users', [UserController::class, 'store'])->name('users.store');
+//     Route::get('/users/{id}', [UserController::class, 'show'])->name('users.show');
+// });
 // Route::middleware('auth', 'role:admin')->group(function () {
     
 // });

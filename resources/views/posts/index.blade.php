@@ -6,7 +6,7 @@
                 <h3 class="font-semibold text-xl text-gray-800">{{ $post->title }}</h3>
                 <p class="text-sm text-gray-700 mt-2">{{ Str::limit($post->body, 150) }}</p>
                 <p class="text-sm text-gray-500 mt-2">By: 
-                    <a href="{{ route('profile.show', $post->user->id) }}" class="text-blue-500 hover:underline">
+                    <a href="{{ route('user.dashboard', $post->user->id) }}" class="text-blue-500 hover:underline">
                         {{ $post->user->name }}
                     </a>
                 </p>

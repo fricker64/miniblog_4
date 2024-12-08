@@ -13,7 +13,7 @@
         @endif
 
         <p class="text-sm text-gray-500">
-            By: <a href="{{ route('profile.show', $post->user->id) }}" class="text-blue-600 hover:underline">{{ $post->user->name }}</a>
+            By: <a href="{{ route('user.dashboard', $post->user->id) }}" class="text-blue-600 hover:underline">{{ $post->user->name }}</a>
             | Posted in: <a href="{{ route('forums.show', ['forum' => $post->forum_id]) }}" class="text-blue-600 hover:underline">{{ $post->forum->name }}</a>
         </p>
         <p class="text-sm text-gray-500">Posted on: {{ $post->created_at->format('d M, Y') }}</p>
@@ -42,7 +42,7 @@
             <!-- Comment Section -->
             <div id="comment-{{ $comment->id }}" class="comment bg-white p-4 border rounded-lg shadow-sm my-4">
                 <!-- Comment Information -->
-                <p class="text-sm text-gray-500">By: <a href="{{ route('profile.show', $comment->user->id) }}" class="text-blue-600 hover:underline">{{ $comment->user->name }}</a></p>
+                <p class="text-sm text-gray-500">By: <a href="{{ route('user.dashboard', $comment->user->id) }}" class="text-blue-600 hover:underline">{{ $comment->user->name }}</a></p>
                 <p class="text-xs text-gray-400"><small>Posted on: {{ $comment->created_at->format('d M, Y H:i') }}</small></p>
 
                 <!-- Comment Body (This will be updated via AJAX) -->
