@@ -60,7 +60,7 @@
                     <p class="text-lg font-semibold" id="like-count-{{ $comment->id }}">{{ $comment->likes()->count() }} Likes</p>
                     @auth
                         <button
-                            class="like-btn {{ auth()->user()->hasLikedComments($comment) ? 'bg-gray-300 text-gray-700' : 'bg-blue-600 text-white' }} py-2 px-4 rounded-lg w-half mt-2"
+                            class="like-btn {{ auth()->user()->hasLikedComments($comment) ? 'bg-gray-300 text-gray-700' : 'bg-blue-600 text-white' }} py-2 px-4 rounded-lg w-full mt-2"
                             data-comment-id="{{ $comment->id }}"
                             {{ auth()->user()->hasLikedComments($comment) ? 'disabled' : '' }}
                         >
@@ -68,6 +68,7 @@
                         </button>
                     @endauth
                 </div>
+
             </div>
 
 

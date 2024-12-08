@@ -32,6 +32,7 @@ class DashboardController extends Controller
 
     public function show(User $user)
     {
+        // if $user == auth()->user();
         // Fetch another user's posts, comments, and liked posts
         $posts = $user->posts;
         $comments = $user->comments;

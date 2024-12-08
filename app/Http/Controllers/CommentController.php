@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Comment;
 use App\Models\Post;
+use App\Notifications\CommentActivityNotification;
 
 class CommentController extends Controller
 {
@@ -24,7 +25,7 @@ class CommentController extends Controller
             'post_id' => $post->id,
         ]);
 
-        // dd($request->headers->all());
+        $comment->user->notify(new CommentActivityNotification($comment, 'comment'));
     
         if ($request->ajax()) {
             
@@ -46,15 +47,16 @@ class CommentController extends Controller
             return response()->json(['message' => 'Unauthorized'], 401);
         }
 
-        $comment->likes()->create(['user_id' => $user->id]); // Like
-        
-        // // Toggle the like
-        // $isLiked = $comment->likes()->where('user_id', $user->id)->exists();
-        // if ($isLiked) {
-        //     $comment->likes()->where('user_id', $user->id)->delete(); // Unlike
-        // } else {
-            
-        // }
+        // Check if the user has already liked this comment
+        $existingLike = $comment->likes()->where('user_id', $user->id)->first();
+        if (!$existingLike) {
+            $comment->likes()->create(['user_id' => $user->id]); // Like
+
+            // Notify the comment author
+            if ($comment->user_id !== $user->id) { // Avoid notifying yourself
+                $comment->user->notify(new CommentActivityNotification($comment, 'like'));
+            }
+        }
 
         return response()->json(['likes_count' => $comment->likes()->count()]);
     }

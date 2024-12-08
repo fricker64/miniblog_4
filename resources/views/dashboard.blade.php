@@ -11,6 +11,67 @@
             </div>
         @endif
 
+        
+        <!-- Notifications Section -->
+        <h2 class="text-2xl font-semibold mb-4">Notifications</h2>
+        <form action="{{ route('notifications.read') }}" method="POST">
+            @csrf
+            <button type="submit" class="text-blue-600 hover:underline">Mark all as read</button>
+        </form>
+
+        <div class="flex justify-between">
+            <!-- New Notifications (Unread) on the Left -->
+            <div class="w-1/2 pr-4">
+                <h3 class="text-xl font-semibold mb-2">New Notifications</h3>
+                <div class="bg-white p-4 border rounded-lg shadow-sm mb-4">
+                    @forelse(auth()->user()->unreadNotifications as $notification)
+                        <div class="notification mb-4">
+                            @if(isset($notification->data['action']) && $notification->data['action'] === 'like')
+                                <p>
+                                    <a href="{{ route('user.dashboard', $notification->data['liked_by_id']) }}" class="text-blue-600 hover:underline">
+                                        {{ $notification->data['liked_by_name'] }}
+                                    </a>
+                                    liked your comment on the post 
+                                    <a href="{{ route('posts.show', $notification->data['post_id']) }}" class="text-blue-600 hover:underline">
+                                        "{{ $notification->data['post_title'] }}"
+                                    </a>.
+                                </p>
+                            @endif
+                            <small class="text-gray-500">{{ $notification->created_at->diffForHumans() }}</small>
+                        </div>
+                    @empty
+                        <p>No new notifications.</p>
+                    @endforelse
+                </div>
+            </div>
+
+            <!-- Past Notifications (Read) on the Right -->
+            <div class="w-1/2 pl-4">
+                <h3 class="text-xl font-semibold mb-2">Past Notifications</h3>
+                <div class="bg-white p-4 border rounded-lg shadow-sm mb-4">
+                    @forelse(auth()->user()->readNotifications as $notification)
+                        <div class="notification mb-4">
+                            @if(isset($notification->data['action']) && $notification->data['action'] === 'like')
+                                <p>
+                                    <a href="{{ route('user.dashboard', $notification->data['liked_by_id']) }}" class="text-blue-600 hover:underline">
+                                        {{ $notification->data['liked_by_name'] }}
+                                    </a>
+                                    liked your comment on the post 
+                                    <a href="{{ route('posts.show', $notification->data['post_id']) }}" class="text-blue-600 hover:underline">
+                                        "{{ $notification->data['post_title'] }}"
+                                    </a>.
+                                </p>
+                            @endif
+                            <small class="text-gray-500">{{ $notification->created_at->diffForHumans() }}</small>
+                        </div>
+                    @empty
+                        <p>No past notifications.</p>
+                    @endforelse
+                </div>
+            </div>
+</div>
+
+
         <hr class="my-6">
 
         <!-- User's Posts Section -->
@@ -103,7 +164,7 @@
                     @else
                         Not liked yet
                     @endif
-                    | <a href="{{ route('comments.show', $comment->id) }}" class="text-blue-600 hover:underline">View Comment</a>
+                    | <a href="{{ route('user.dashboard', $comment->user->id) }}" class="text-blue-600 hover:underline">By {{ $comment->user->name }}</a>
                 </p>
             </div>
         @endforeach
