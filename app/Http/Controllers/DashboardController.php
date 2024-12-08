@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Post;
+use App\Models\Comment;
 use Illuminate\Http\Request;
 
 class DashboardController extends Controller
@@ -17,11 +18,15 @@ class DashboardController extends Controller
         // Fetch user's comments
         $comments = $user->comments;
 
-        // Fetch posts the user has liked
-        $likedPosts = Post::whereIn('id', $user->likes()->pluck('likeable_id'))->get();
+        // Fetch posts the user has liked (filter by likeable_type being 'App\Models\Post')
+        $likedPosts = Post::whereIn('id', $user->likes()->where('likeable_type', Post::class)->pluck('likeable_id'))->get();
+
+        // Fetch comments the user has liked (filter by likeable_type being 'App\Models\Comment')
+        $likedComments = Comment::whereIn('id', $user->likes()->where('likeable_type', Comment::class)->pluck('likeable_id'))->get();
 
         $notifications = $user->notifications; // Fetch all notifications for the user
 
-        return view('dashboard', compact('posts', 'comments', 'likedPosts'));
+        return view('dashboard', compact('posts', 'comments', 'likedPosts', 'likedComments'));
     }
+
 }

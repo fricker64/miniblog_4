@@ -37,7 +37,6 @@
             </div>
         @endforeach
 
-
         <hr class="my-6">
 
         <!-- User's Comments Section -->
@@ -58,14 +57,56 @@
         <!-- User's Liked Posts Section -->
         <h2 class="text-2xl font-semibold mb-4">Your Liked Posts</h2>
         @foreach($likedPosts as $post)
-            <div class="liked-post bg-white p-4 border rounded-lg shadow-sm mb-4">
+        <div class="liked-post bg-white p-4 border rounded-lg shadow-sm mb-4 flex items-center justify-between">
+            <!-- Left Side: Post Details -->
+            <div class="w-3/4">
                 <h3 class="text-xl font-bold mb-2">{{ $post->title }}</h3>
                 <p class="text-gray-700">{{ $post->body }}</p>
                 <p class="text-sm text-gray-500 mt-2">
-                    Liked on: {{ $post->likes()->where('user_id', auth()->user()->id)->first()->created_at->toFormattedDateString() }} 
+                    Liked on: 
+                    @php
+                        $like = $post->likes()->where('user_id', auth()->user()->id)->first();
+                    @endphp
+                    @if($like)
+                        {{ $like->created_at->toFormattedDateString() }}
+                    @else
+                        Not liked yet
+                    @endif
                     | <a href="{{ route('posts.show', $post->id) }}" class="text-blue-600 hover:underline">View Post</a>
                 </p>
             </div>
+        
+            <!-- Right Side: Post Photo -->
+            @if($post->photo_path)
+                <div class="w-1/4 ml-4">
+                    <img src="{{ asset('storage/' . $post->photo_path) }}" alt="Post Image" class="w-full h-64 object-cover rounded-lg shadow-sm">
+                </div>
+            @endif
+        </div>        
         @endforeach
+
+        <hr class="my-6">
+
+        <!-- User's Liked Comments Section -->
+        <h2 class="text-2xl font-semibold mb-4">Your Liked Comments</h2>
+        @foreach($likedComments as $comment)
+            <div class="liked-comment bg-white p-4 border rounded-lg shadow-sm mb-4">
+                <p class="text-gray-700">{{ $comment->body }}</p>
+                <p class="text-sm text-gray-500 mt-2">
+                    On: <a href="{{ route('posts.show', $comment->post->id) }}" class="text-blue-600 hover:underline">{{ $comment->post->title }}</a>
+                    | Liked on: 
+                    @php
+                        $like = $comment->likes()->where('user_id', auth()->user()->id)->first();
+                    @endphp
+                    @if($like)
+                        {{ $like->created_at->toFormattedDateString() }}
+                    @else
+                        Not liked yet
+                    @endif
+                    | <a href="{{ route('comments.show', $comment->id) }}" class="text-blue-600 hover:underline">View Comment</a>
+                </p>
+            </div>
+        @endforeach
+
     </div>
 @endsection

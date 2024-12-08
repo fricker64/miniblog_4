@@ -9,15 +9,16 @@
         <title>@yield('title')</title>
     </head>
 
-    <body class="bg-gray-200 font-sans text-gray-800">
-        <!-- Include the navigation from Breeze -->
+    <body class="min-h-screen flex flex-col">
         @include('layouts.navigation')
-
-        <!-- Main Content -->
-        @yield('content')
-
+        <!-- Content goes here -->
+        <div class="flex-grow">
+            <!-- Main content of the page -->
+            @yield('content')
+        </div>
+    
         <!-- Footer -->
-        <footer class="bg-gray-800 text-white py-4">
+        <footer class="bg-gray-800 text-white py-4 mt-auto">
             <div class="container mx-auto text-center">
                 <p>&copy; 2024 Retro Collectors Forum, have a great day!</p>
             </div>

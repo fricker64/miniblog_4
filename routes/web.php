@@ -41,6 +41,7 @@ Route::middleware('auth')->group(function () {
     
     Route::post('/comments/{comment}/like', [CommentController::class, 'like'])->name('comments.like');
     Route::get('/comments/edit/{comment}', [CommentController::class, 'edit'])->name('comments.edit');
+    Route::get('/comments/{id}', [CommentController::class, 'show'])->name('comments.show');
     Route::put('/comments/{comment}', [CommentController::class, 'update'])->name('comments.update');
     Route::delete('/comments/{comment}', [CommentController::class, 'destroy'])->name('comments.destroy');
 

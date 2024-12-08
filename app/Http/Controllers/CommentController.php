@@ -95,6 +95,13 @@ class CommentController extends Controller
                         ->with('success', 'Comment updated successfully');
     }
 
+    public function show($id)
+    {
+        $comment = Comment::findOrFail($id); // Fetch comment by ID
+        return view('comments.show', compact('comment'));
+    }
+
+
     public function destroy(Comment $comment)
     {
         // Check if the user is the owner of the comment
