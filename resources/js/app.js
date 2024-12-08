@@ -8,11 +8,12 @@ Alpine.start();
 
 $(document).ready(function() {
     // Handle the form submission with AJAX for adding new comments
-    $('#add-comment-form').on('submit', function(event) {
+    // Handle the form submission with AJAX for adding new comments
+    $('#add-comment-form').on('submit', function (event) {
         event.preventDefault();
 
         var commentBody = $('#body').val();
-        var postId = $('input[name="post_id"]').val();  // Get the post_id from the hidden field
+        var postId = $('input[name="post_id"]').val(); // Get the post_id from the hidden field
 
         $.ajax({
             url: $(this).attr('action'),
@@ -23,38 +24,59 @@ $(document).ready(function() {
                 post_id: postId,
             },
             headers: {
-                'X-Requested-With': 'XMLHttpRequest',  // Ensure it's recognized as an AJAX request
+                'X-Requested-With': 'XMLHttpRequest', // Ensure it's recognized as an AJAX request
             },
-            success: function(response) {
+            success: function (response) {
                 const date = new Date(response.comment.created_at);
 
-                // Manually format the date as dd MMM, yyyy hh:mm
+                // Format the date as dd MMM, yyyy hh:mm
                 const day = String(date.getDate()).padStart(2, '0');
-                const month = date.toLocaleString('default', { month: 'short' }); // Get abbreviated month name
+                const month = date.toLocaleString('default', { month: 'short' });
                 const year = date.getFullYear();
                 const hours = String(date.getHours()).padStart(2, '0');
                 const minutes = String(date.getMinutes()).padStart(2, '0');
 
                 const formattedDate = `${day} ${month}, ${year} ${hours}:${minutes}`;
 
-                const newComment = `
-                    <div id="comment-${response.comment.id}" class="comment bg-white p-4 border rounded-lg shadow-sm my-4">
-                        <p id="comment-body-${response.comment.id}" class="text-gray-700 comment-body">${response.comment.body}</p>
-                        <p class="text-sm text-gray-500">
-                            By: <a href="/profile/${response.comment.user.id}" class="text-blue-600 hover:underline">${response.comment.user.name}</a>
-                        </p>
-                        <p class="text-xs text-gray-400"><small>Posted on: ${(formattedDate)}</small></p>
-                        ${response.is_owner ? `
-                            <button class="edit-comment-btn text-blue-600 hover:underline" data-id="${response.comment.id}">Edit</button>
-                        ` : ''}
+                // Comment body HTML
+                const commentBodyHTML = `
+                    <p id="comment-body-${response.comment.id}" class="text-gray-700 comment-body">${response.comment.body}</p>
+                `;
+
+                // User and timestamp HTML
+                const userInfoHTML = `
+                    <p class="text-sm text-gray-500">
+                        By: <a href="/profile/${response.comment.user.id}" class="text-blue-600 hover:underline">${response.comment.user.name}</a>
+                    </p>
+                    <p class="text-xs text-gray-400"><small>Posted on: ${formattedDate}</small></p>
+                `;
+
+                // Edit button HTML (only if user is owner)
+                const editButtonHTML = response.is_owner ? `
+                    <button class="edit-comment-btn text-blue-600 hover:underline" data-id="${response.comment.id}">Edit</button>
+                ` : '';
+
+                // Like button and count HTML
+                const likeSectionHTML = `
+                    <div class="mb-4 mt-2">
+                        <p class="text-lg font-semibold" id="like-count-${response.comment.id}">0 Likes</p>
+                        <button class="like-btn bg-blue-600 text-white py-2 px-4 rounded-lg w-half" data-comment-id="${response.comment.id}">
+                            Like
+                        </button>
                     </div>
-                    
-                    <!-- Modal Container for the new comment -->
+                `;
+
+                // Delete button HTML (only if user is owner)
+                const deleteButtonHTML = response.is_owner ? `
+                    <button class="delete-comment-btn text-red-600 hover:underline ml-2" data-id="${response.comment.id}">Delete</button>
+                ` : '';
+
+                // Modal HTML
+                const modalHTML = `
                     <div id="edit-comment-modal-${response.comment.id}" class="fixed inset-0 flex items-center justify-center z-50 hidden bg-gray-900 bg-opacity-50">
                         <div class="bg-white rounded-lg p-6 w-96">
                             <h4 class="text-lg font-semibold mb-4">Edit Comment</h4>
                             <form class="update-comment-form" data-comment-id="${response.comment.id}" method="POST">
-                                
                                 <textarea name="body" id="comment-text-${response.comment.id}" class="form-control mt-2 p-2 w-full border border-gray-300 rounded-lg" rows="4">${response.comment.body}</textarea>
                                 <button type="submit" class="bg-blue-600 text-white py-2 px-4 rounded-lg mt-4 hover:bg-blue-700">Update Comment</button>
                             </form>
@@ -63,11 +85,31 @@ $(document).ready(function() {
                     </div>
                 `;
 
-                // Append the new comment along with its modal
-                $('.comments-section').append(newComment);
-                $('#add-comment-form')[0].reset();  // Reset the form
+                // Combine all parts into a new comment HTML structure
+                const newCommentHTML = `
+                    <div id="comment-${response.comment.id}" class="comment bg-white p-4 border rounded-lg shadow-sm my-4">
+                        ${userInfoHTML}
+                        ${commentBodyHTML}
+                        ${editButtonHTML}
+                        ${deleteButtonHTML}
+                        ${likeSectionHTML}
+                    </div>
+                    ${modalHTML}
+                `;
+
+                // Append the new comment to the comments section
+                $('.comments-section').append(newCommentHTML);
+
+                // Reinitialize like button for the new comment
+                $(`.like-btn[data-comment-id="${response.comment.id}"]`);
+
+                // Reinitialize delete button for the new comment
+                $(`.delete-comment-btn[data-id="${response.comment.id}"]`);
+
+                // Reset the form after success
+                $('#add-comment-form')[0].reset();
             },
-            error: function(xhr) {
+            error: function (xhr) {
                 if (xhr.status === 401) {
                     alert('You need to log in to post a comment.');
                 } else if (xhr.status === 422) {
@@ -79,6 +121,7 @@ $(document).ready(function() {
             },
         });
     });
+    
 
     // Event delegation for Edit Button and Modal Show
     $(document).on('click', '.edit-comment-btn', function() {
@@ -114,5 +157,61 @@ $(document).ready(function() {
             }
         });
     });
+
+    // Global handler for the delete button
+    $(document).on('click', '.delete-comment-btn', function () {
+        const commentId = $(this).data('id'); // Get the comment ID from the data attribute
+
+        // Confirm if the user really wants to delete the comment
+        if (confirm('Are you sure you want to delete this comment?')) {
+            $.ajax({
+                url: `/comments/${commentId}`, // Route to delete the comment
+                type: 'DELETE', // Make sure the method is DELETE
+                data: {
+                    _token: $('meta[name="csrf-token"]').attr('content'), // CSRF token
+                },
+                success: function () {
+                    // Remove the comment from the DOM
+                    $(`#comment-${commentId}`).remove();
+                },
+                error: function () {
+                    alert('An error occurred while deleting the comment.');
+                }
+            });
+        }
+    });
+
+
+
+    // Global handler for the like button
+    $(document).on('click', '.like-btn', function () {
+        const button = $(this); // Current button
+        const commentId = button.data('comment-id'); // Get the comment ID
+
+        // Prevent multiple clicks on the same button
+        if (button.prop('disabled')) return;
+
+        $.ajax({
+            url: `/comments/${commentId}/like`, // Backend route for liking
+            type: 'POST', // HTTP POST method
+            data: {
+                _token: $('meta[name="csrf-token"]').attr('content'), // CSRF token
+            },
+            success: function (response) {
+                // Update the like count
+                $(`#like-count-${commentId}`).text(`${response.likes_count} Likes`);
+
+                // Toggle button state
+                button.text('Liked')
+                    .removeClass('bg-blue-600 text-white hover:bg-blue-700')
+                    .addClass('bg-gray-300 text-gray-700')
+                    .prop('disabled', true); // Disable the button
+            },
+            error: function () {
+                alert('An error occurred while liking the comment.');
+            },
+        });
+    });
+
 });
 

@@ -38,7 +38,28 @@ class CommentController extends Controller
         return redirect()->back()->with('success', 'Comment posted successfully.');
     }
 
-    
+    public function like(Comment $comment)
+    {
+        $user = auth()->user();
+
+        if (!$user) {
+            return response()->json(['message' => 'Unauthorized'], 401);
+        }
+
+        $comment->likes()->create(['user_id' => $user->id]); // Like
+        
+        // // Toggle the like
+        // $isLiked = $comment->likes()->where('user_id', $user->id)->exists();
+        // if ($isLiked) {
+        //     $comment->likes()->where('user_id', $user->id)->delete(); // Unlike
+        // } else {
+            
+        // }
+
+        return response()->json(['likes_count' => $comment->likes()->count()]);
+    }
+
+
 
     public function edit(Comment $comment)
     {
@@ -72,6 +93,20 @@ class CommentController extends Controller
         // If it's not an AJAX request, redirect or return a view
         return redirect()->route('posts.show', $comment->post_id)
                         ->with('success', 'Comment updated successfully');
+    }
+
+    public function destroy(Comment $comment)
+    {
+        // Check if the user is the owner of the comment
+        if ($comment->user_id !== auth()->id()) {
+            return response()->json(['error' => 'Unauthorized'], 403);
         }
+
+        // Delete the comment
+        $comment->delete();
+
+        return response()->json(['message' => 'Comment deleted successfully']);
+    }
+
 
 }

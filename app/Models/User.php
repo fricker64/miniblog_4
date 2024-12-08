@@ -66,9 +66,14 @@ class User extends Authenticatable
         return $this->hasMany(Like::class);
     }
     
-    public function hasLiked(Post $post)
+    public function hasLikedPosts(Post $post)
     {
         return $this->likes()->where('likeable_id', $post->id)->where('likeable_type', Post::class)->exists();
+    }
+
+    public function hasLikedComments(Comment $comment)
+    {
+        return $this->likes()->where('likeable_id', $comment->id)->where('likeable_type', Comment::class)->exists();
     }
 
     public function isAdmin(): bool

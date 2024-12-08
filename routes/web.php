@@ -21,7 +21,6 @@ Route::get('/login', function(){
     return view('auth.login');
 })->name('login');
 
-
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', function () {
         return view('dashboard');
@@ -40,8 +39,11 @@ Route::middleware('auth')->group(function () {
     Route::put('/posts/update/{post}', [PostController::class, 'update'])->name('posts.update');
     Route::post('/posts/{post}/comments', [CommentController::class, 'store'])->name('comments.store');
     
+    Route::post('/comments/{comment}/like', [CommentController::class, 'like'])->name('comments.like');
     Route::get('/comments/edit/{comment}', [CommentController::class, 'edit'])->name('comments.edit');
     Route::put('/comments/{comment}', [CommentController::class, 'update'])->name('comments.update');
+    Route::delete('/comments/{comment}', [CommentController::class, 'destroy'])->name('comments.destroy');
+
 
     Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/profile/email', [ProfileController::class, 'updateEmail'])->name('profile.updateEmail');

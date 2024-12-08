@@ -25,7 +25,7 @@
         <form action="{{ route('posts.like', $post->id) }}" method="POST">
             @csrf
             @auth
-                @if(auth()->user()->hasLiked($post))
+                @if(auth()->user()->hasLikedPosts($post))
                     <button type="submit" class="bg-gray-300 text-gray-700 py-2 px-4 rounded-lg w-full mt-2" disabled>Liked - Thanks for showing support!</button>
                 @else
                     <button type="submit" class="bg-blue-600 text-white py-2 px-4 rounded-lg w-full mt-2 hover:bg-blue-700">Like</button>
@@ -41,18 +41,37 @@
         @foreach($post->comments as $comment)
             <!-- Comment Section -->
             <div id="comment-{{ $comment->id }}" class="comment bg-white p-4 border rounded-lg shadow-sm my-4">
-                <!-- Comment Body (This will be updated via AJAX) -->
-                <p id="comment-body-{{ $comment->id }}" class="text-gray-700 comment-body">{{ $comment->body }}</p>
-
                 <!-- Comment Information -->
                 <p class="text-sm text-gray-500">By: <a href="{{ route('profile.show', $comment->user->id) }}" class="text-blue-600 hover:underline">{{ $comment->user->name }}</a></p>
                 <p class="text-xs text-gray-400"><small>Posted on: {{ $comment->created_at->format('d M, Y H:i') }}</small></p>
 
+                <!-- Comment Body (This will be updated via AJAX) -->
+                <p id="comment-body-{{ $comment->id }}" class="text-gray-700 comment-body">{{ $comment->body }}</p>
+
                 <!-- Edit Button (Triggers Modal) -->
                 @if(auth()->id() == $comment->user_id)
                     <button class="edit-comment-btn text-blue-600 hover:underline" data-id="{{ $comment->id }}">Edit</button>
+                    <!-- Delete Button (Triggers Delete Action) -->
+                    <button class="delete-comment-btn text-red-600 hover:underline ml-2" data-id="{{ $comment->id }}">Delete</button>
                 @endif
+
+                <!-- Like Button -->
+                <div class="mb-4">
+                    <p class="text-lg font-semibold" id="like-count-{{ $comment->id }}">{{ $comment->likes()->count() }} Likes</p>
+                    @auth
+                        <button
+                            class="like-btn {{ auth()->user()->hasLikedComments($comment) ? 'bg-gray-300 text-gray-700' : 'bg-blue-600 text-white' }} py-2 px-4 rounded-lg w-half mt-2"
+                            data-comment-id="{{ $comment->id }}"
+                            {{ auth()->user()->hasLikedComments($comment) ? 'disabled' : '' }}
+                        >
+                            {{ auth()->user()->hasLikedComments($comment) ? 'Liked' : 'Like' }}
+                        </button>
+                    @endauth
+                </div>
             </div>
+
+
+
 
             <!-- Modal Container -->
             <div id="edit-comment-modal-{{ $comment->id }}" class="fixed inset-0 flex items-center justify-center z-50 hidden bg-gray-900 bg-opacity-50">

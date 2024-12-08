@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Notifications\PostActivityNotification;
 use Illuminate\Http\Request;
 use App\Models\Forum;
 use App\Models\Post;
@@ -40,9 +41,9 @@ class PostController extends Controller
     }
 
     public function like(Post $post)
-    {
+    { 
         // Check if the user has already liked the post
-        if (auth()->user()->hasLiked($post)) {
+        if (auth()->user()->hasLikedPosts($post)) {
             return redirect()->back()->with('error', 'You have already liked this post.');
         }
 
@@ -50,6 +51,9 @@ class PostController extends Controller
         $post->likes()->create([
             'user_id' => auth()->id(),
         ]);
+
+        // Notify the post author
+        $post->user->notify(new PostActivityNotification($post, 'like'));
 
         return redirect()->back()->with('success', 'Post liked successfully!');
     }

@@ -8,6 +8,8 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
+use Illuminate\Hashing\BcryptHasher;
+
 
 class LoginRequest extends FormRequest
 {
@@ -39,6 +41,8 @@ class LoginRequest extends FormRequest
      */
     public function authenticate(): void
     {
+        // done to fix a stupid bug -- this should happen automatically, it stopped working for some reason
+        require_once('/var/www/html/vendor/laravel/framework/src/Illuminate/Hashing/BcryptHasher.php');
         $this->ensureIsNotRateLimited();
 
         if (! Auth::attempt($this->only('email', 'password'), $this->boolean('remember'))) {
