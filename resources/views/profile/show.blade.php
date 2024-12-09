@@ -27,16 +27,6 @@
                     <dd class="mt-1 text-sm text-gray-900 sm:col-span-2 sm:mt-0">{{ $user->email }}</dd>
                 </div>
 
-                <!-- Profile Picture (optional) -->
-                @if ($user->profile_picture)
-                <div class="bg-gray-50 px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
-                    <dt class="text-sm font-medium text-gray-500">Profile Picture</dt>
-                    <dd class="mt-1 text-sm text-gray-900 sm:col-span-2 sm:mt-0">
-                        <img src="{{ asset('storage/' . $user->profile_picture) }}" alt="Profile Picture" class="w-24 h-24 rounded-full">
-                    </dd>
-                </div>
-                @endif
-
                 <!-- Created At -->
                 <div class="bg-white px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
                     <dt class="text-sm font-medium text-gray-500">Account Created</dt>
@@ -51,26 +41,5 @@
             Edit Profile
         </a>
     @endif
-
-    {{-- <!-- Actions Section -->
-    <div class="mt-6 flex space-x-4">
-        <!-- Edit Profile Button -->
-        
-
-        <!-- Change Password Button -->
-        <a href="{{ route('password.edit') }}" class="inline-flex items-center px-4 py-2 bg-green-600 text-white text-sm font-medium rounded-md shadow-sm hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500">
-            Change Password
-        </a>
-
-        <!-- Delete Account Button -->
-        <form method="POST" action="{{ route('profile.destroy') }}">
-            @csrf
-            @method('DELETE')
-
-            <button type="submit" class="inline-flex items-center px-4 py-2 bg-red-600 text-white text-sm font-medium rounded-md shadow-sm hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500">
-                Delete Account
-            </button>
-        </form>
-    </div> --}}
 </div>
 @endsection

@@ -15,17 +15,15 @@ class UserTableSeeder extends Seeder
     {
         // Create hardcoded users
         User::create([
-            'name' => 'Owner User',
-            'email' => 'owner@example.com',
-            'password' => Hash::make('ownerpassword'),
-            //'role' => 'owner',
+            'name' => 'dan',
+            'email' => 'dan@dan.com',
+            'password' => Hash::make('dan12345'),
         ]);
 
         User::create([
-            'name' => 'Admin User',
-            'email' => 'admin@example.com',
-            'password' => Hash::make('adminpassword'),
-            //'role' => 'admin',
+            'name' => 'tom',
+            'email' => 'tom@tom.com',
+            'password' => Hash::make('tom12345'),
         ]);
 
         User::factory(50)->create(); // Create 50 users without additional relations

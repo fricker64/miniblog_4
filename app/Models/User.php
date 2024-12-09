@@ -49,6 +49,12 @@ class User extends Authenticatable
     }
     
     // A user can have many posts
+    public function profile()
+    {
+        return $this->hasOne(Profile::class);
+    }
+
+    // A user can have many posts
     public function posts()
     {
         return $this->hasMany(Post::class);

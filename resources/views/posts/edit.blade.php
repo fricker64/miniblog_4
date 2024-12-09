@@ -4,9 +4,10 @@
 <div class="container mx-auto my-5 px-4">
     <h1 class="text-2xl font-semibold mb-4">Edit Post</h1>
 
+    <!-- Update Post Form -->
     <form action="{{ route('posts.update', $post->id) }}" method="POST" enctype="multipart/form-data">
         @csrf
-        @method('PUT') <!-- Method spoofing for PUT request -->
+        @method('PUT')
         
         <div class="form-group mb-4">
             <label for="title" class="block text-sm font-medium text-gray-700">Title:</label>

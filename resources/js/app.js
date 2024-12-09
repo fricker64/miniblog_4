@@ -8,7 +8,6 @@ Alpine.start();
 
 $(document).ready(function() {
     // Handle the form submission with AJAX for adding new comments
-    // Handle the form submission with AJAX for adding new comments
     $('#add-comment-form').on('submit', function (event) {
         event.preventDefault();
 
@@ -166,7 +165,7 @@ $(document).ready(function() {
         if (confirm('Are you sure you want to delete this comment?')) {
             $.ajax({
                 url: `/comments/${commentId}`, // Route to delete the comment
-                type: 'DELETE', // Make sure the method is DELETE
+                type: 'DELETE',
                 data: {
                     _token: $('meta[name="csrf-token"]').attr('content'), // CSRF token
                 },
@@ -185,17 +184,17 @@ $(document).ready(function() {
 
     // Global handler for the like button
     $(document).on('click', '.like-btn', function () {
-        const button = $(this); // Current button
-        const commentId = button.data('comment-id'); // Get the comment ID
+        const button = $(this); 
+        const commentId = button.data('comment-id'); 
 
         // Prevent multiple clicks on the same button
         if (button.prop('disabled')) return;
 
         $.ajax({
-            url: `/comments/${commentId}/like`, // Backend route for liking
-            type: 'POST', // HTTP POST method
+            url: `/comments/${commentId}/like`, 
+            type: 'POST',
             data: {
-                _token: $('meta[name="csrf-token"]').attr('content'), // CSRF token
+                _token: $('meta[name="csrf-token"]').attr('content'),
             },
             success: function (response) {
                 // Update the like count

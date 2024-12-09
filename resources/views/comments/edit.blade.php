@@ -6,7 +6,7 @@
 
     <form action="{{ route('comments.update', $comment->id) }}" method="POST">
         @csrf
-        @method('PUT') <!-- Method spoofing for PUT request -->
+        @method('PUT')
         
         <div class="form-group mb-4">
             <label for="body" class="block text-sm font-medium text-gray-700">Comment:</label>
