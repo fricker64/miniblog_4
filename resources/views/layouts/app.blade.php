@@ -20,7 +20,7 @@
         <!-- Footer -->
         <footer class="bg-gray-800 text-white py-4 mt-auto">
             <div class="container mx-auto text-center">
-                <p>&copy; 2024 Retro Collectors Forum, have a great day!</p>
+                <p>&copy; 2024 Retro Collectors Forum.</p>
             </div>
         </footer>
     </body>

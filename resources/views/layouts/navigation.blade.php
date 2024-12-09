@@ -18,6 +18,12 @@
                 </div>
             </div>
 
+            <!-- Website Name Section -->
+            <div class="flex items-center justify-center flex-1 text-xl font-bold text-gray-800 dark:text-gray-200">
+                Retro Collector Forums
+            </div>
+
+
             <!-- Authenticated User Dropdown -->
             @auth
             <div class="hidden sm:flex sm:items-center sm:ms-6">

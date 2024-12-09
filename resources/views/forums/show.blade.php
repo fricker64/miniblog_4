@@ -7,7 +7,7 @@
             <div class="flex justify-between items-center">
 
                 <form method="GET" action="{{ route('forums.show', ['forum' => $forum->id]) }}" class="w-1/4">
-                    <select name="sort_by" onchange="this.form.submit()" class="bg-gray-700 text-white px-4 py-2 rounded-md w-full">
+                    <select name="sort_by" onchange="this.form.submit()" class="bg-gray-700 text-white px-4 py-2 rounded-md w-3/5">
                         <option value="created_at" {{ request('sort_by') == 'created_at' ? 'selected' : '' }}>Newest</option>
                         <option value="title" {{ request('sort_by') == 'title' ? 'selected' : '' }}>Title</option>
                     </select>
