@@ -19,10 +19,13 @@
             <!-- New Notifications (Unread) on the Left -->
             <div class="w-1/2 pr-4">
                 <h3 class="text-xl font-semibold mb-2">New Notifications</h3>
+
+                <!-- Mark as Read button -->
                 <form action="{{ route('notifications.read') }}" method="POST">
                     @csrf
                     <button type="submit" class="text-blue-600 hover:underline">Mark all as read</button>
                 </form>
+
                 <div class="bg-white p-4 border rounded-lg shadow-sm mb-4">
                     @forelse(auth()->user()->unreadNotifications as $notification)
                         <div class="notification mb-4">
@@ -50,8 +53,8 @@
                                 </p>
                             @elseif (isset($notification->data['action']) && $notification->data['action'] === 'comment-like')
                                 <p>
-                                    <a href="{{ route('user.dashboard', $notification->data['commented_by_id']) }}" class="text-blue-600 hover:underline">
-                                        {{ $notification->data['commented_by_name'] }}.
+                                    <a href="{{ route('user.dashboard', $notification->data['liked_by_id']) }}" class="text-blue-600 hover:underline">
+                                        {{ $notification->data['liked_by_name'] }}.
                                     </a>
                                     liked your comment on
                                     <a href="{{ route('posts.show', $notification->data['post_id']) }}" class="text-blue-600 hover:underline">
@@ -107,8 +110,8 @@
                                 </p>
                             @elseif (isset($notification->data['action']) && $notification->data['action'] === 'comment-like')
                                 <p>
-                                    <a href="{{ route('user.dashboard', $notification->data['commented_by_id']) }}" class="text-blue-600 hover:underline">
-                                        {{ $notification->data['commented_by_name'] }}.
+                                    <a href="{{ route('user.dashboard', $notification->data['liked_by_id']) }}" class="text-blue-600 hover:underline">
+                                        {{ $notification->data['liked_by_name'] }}.
                                     </a>
                                     liked your comment on
                                     <a href="{{ route('posts.show', $notification->data['post_id']) }}" class="text-blue-600 hover:underline">
@@ -123,7 +126,7 @@
                     @endforelse
                 </div>
             </div>
-</div>
+        </div>
 
 
         <hr class="my-6">

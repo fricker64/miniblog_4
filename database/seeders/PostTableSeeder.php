@@ -23,7 +23,7 @@ class PostTableSeeder extends Seeder
                 'user_id' => $user->id,
             
             
-                // each user only posts to one forum, not deep but fixable
+                // each generated user only posts to one forum, not deep but fixable
 
                 'forum_id' => $forums->random()->id, // Assign a random existing forum
             ]);

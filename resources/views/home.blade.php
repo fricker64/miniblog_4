@@ -8,7 +8,7 @@
         <div class="max-w-5xl mx-auto py-8 px-12 bg-gray-800 text-white rounded-lg shadow-lg">
             <h1 class="text-4xl font-extrabold mb-6">Welcome to the Homepage!</h1>
             
-            <!-- Display list of forums with styling -->
+            <!-- Display list of forums -->
             <ul class="space-y-4">
                 @foreach($forums as $forum)
                     <li class="bg-gray-200 p-4 rounded-lg shadow-md hover:bg-gray-600 transition">

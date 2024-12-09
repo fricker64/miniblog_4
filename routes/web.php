@@ -9,10 +9,6 @@ use App\Http\Controllers\NotificationController;
 use Illuminate\Support\Facades\Route;
 require __DIR__.'/auth.php';
 
-// Route::get('/', function () {
-//     return view('home');
-// })->name('homepage');
-
 Route::get('/', [ForumController::class, 'index'])->name('homepage');
 Route::get('/forum/{forum}', [ForumController::class, 'show'])->name('forums.show');
 Route::get('/posts/{post}', [PostController::class, 'show'])->name('posts.show');

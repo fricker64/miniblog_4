@@ -81,7 +81,7 @@
                     <!-- Edit Form -->
                     <form class="update-comment-form" data-comment-id="{{ $comment->id }}" method="POST">
                         @csrf
-                        @method('PUT') <!-- Method spoofing for PUT request -->
+                        @method('PUT')
                         <textarea name="body" id="comment-text-{{ $comment->id }}" class="form-control mt-2 p-2 w-full border border-gray-300 rounded-lg" rows="4">{{ old('body', $comment->body) }}</textarea>
                         <button type="submit" class="bg-blue-600 text-white py-2 px-4 rounded-lg mt-4 hover:bg-blue-700">Update Comment</button>
                     </form>
