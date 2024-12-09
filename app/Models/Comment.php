@@ -9,6 +9,14 @@ class Comment extends Model
 {
     use HasFactory;
 
+    protected $fillable = ['body', 'user_id', 'post_id'];
+
+    // A comment belongs to a post
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
     // A comment belongs to a post
     public function post()
     {

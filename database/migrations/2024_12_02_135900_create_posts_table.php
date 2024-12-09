@@ -15,11 +15,15 @@ return new class extends Migration
             $table->id();
             $table->string('title');      
             $table->text('body');         
-            $table->bigInteger('user_id')->unsigned(); 
+            $table->unsignedBigInteger('user_id'); 
+            $table->unsignedBigInteger('forum_id'); 
+            $table->string('photo_path')->nullable(); 
             $table->timestamps();          
 
 
             $table->foreign('user_id')->references('id')->on('users')
+                  ->onDelete('cascade')->onUpdate('cascade');
+            $table->foreign('forum_id')->references('id')->on('forums')
                   ->onDelete('cascade')->onUpdate('cascade');
         });
     }

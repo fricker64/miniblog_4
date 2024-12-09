@@ -1,9 +1,9 @@
 <?php
-
 namespace App\Http\Controllers;
 
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 
 class UserController extends Controller
 {
@@ -13,7 +13,7 @@ class UserController extends Controller
     public function index()
     {
         $users = User::paginate(15);
-        return view('users.index', ['users'=>$users]);
+        return view('users.index', ['users' => $users]);
     }
 
     /**
@@ -35,70 +35,42 @@ class UserController extends Controller
             'password' => 'required|string|min:6',
             'email' => 'required|email|unique:users',
             'dob' => 'required|date',
+            //'role' => 'sometimes|in:admin,owner,user,guest',  
         ]);
+
+        //$role = $request->role ?? 'user'; // default role
 
         // Create a new user
         User::create([
             'name' => $request->name,
-            'password' => bcrypt($request->password), // Encrypt the password
+            'password' => Hash::make($request->password), // Encrypt the password
             'email' => $request->email,
             'dob' => $request->dob,
+            //'role' => $request->role, // Store the selected role
         ]);
 
         // Redirect to the Users Index page
         return redirect()->route('users.index')->with('success', 'User created successfully!');
     }
 
+
     /**
-     * Display the specified resource.
+     * Display the specified resource (for admins).
      */
     public function show($id)
     {
         $user = User::withCount('posts')->withCount('likes')->findOrFail($id);
-
         return view('users.show', compact('user'));
     }
 
     /**
-     * Show the form for editing the specified resource.
+     * Remove the specified resource from storage (for admins).
      */
-    public function edit($id)
+    public function destroy($id)
     {
         $user = User::findOrFail($id);
-        return view('profile.edit', compact('user'));
-    }
+        $user->delete();
 
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, $id)
-    {
-        $user = User::findOrFail($id);
-
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users,email,' . $id,
-            'password' => 'nullable|min:8|confirmed',
-        ]);
-
-        $user->name = $validated['name'];
-        $user->email = $validated['email'];
-        if (!empty($validated['password'])) {
-            $user->password = bcrypt($validated['password']);
-        }
-
-        $user->save();
-
-        return redirect()->route('profile.edit', $id)->with('success', 'Profile updated successfully.');
-    }
-
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
+        return redirect()->route('users.index')->with('success', 'User deleted successfully!');
     }
 }

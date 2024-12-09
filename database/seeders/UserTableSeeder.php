@@ -2,24 +2,32 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 use App\Models\User;
 
 class UserTableSeeder extends Seeder
 {
     /**
      * Run the database seeds.
-     *
-     * @return void
      */
-    public function run()
+    public function run(): void
     {
-        // Create 10 users with their posts, comments, and likes
-        User::factory(10)  // use UserFactory to generate fake data
-            ->withPosts(3)  // 3 posts per user
-            ->withComments(2)  // 2 comments per user
-            ->withLikes(5)  // 5 likes per user
-            ->create();  // Create the records in the database
+        // Create hardcoded users
+        User::create([
+            'name' => 'Owner User',
+            'email' => 'owner@example.com',
+            'password' => Hash::make('ownerpassword'),
+            //'role' => 'owner',
+        ]);
+
+        User::create([
+            'name' => 'Admin User',
+            'email' => 'admin@example.com',
+            'password' => Hash::make('adminpassword'),
+            //'role' => 'admin',
+        ]);
+
+        User::factory(50)->create(); // Create 50 users without additional relations
     }
 }

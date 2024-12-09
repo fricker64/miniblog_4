@@ -15,9 +15,9 @@ class DatabaseSeeder extends Seeder
     {
         // Seed data for different tables
         $this->call(UserTableSeeder::class);
+        $this->call(ForumTableSeeder::class);
         $this->call(PostTableSeeder::class);
         $this->call(CommentTableSeeder::class);
         $this->call(LikeTableSeeder::class);
     }
-
 }

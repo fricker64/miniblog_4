@@ -21,6 +21,8 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'dob',
+        //'role',
     ];
 
     /**
@@ -62,5 +64,35 @@ class User extends Authenticatable
     public function likes()
     {
         return $this->hasMany(Like::class);
+    }
+    
+    public function hasLikedPosts(Post $post)
+    {
+        return $this->likes()->where('likeable_id', $post->id)->where('likeable_type', Post::class)->exists();
+    }
+
+    public function hasLikedComments(Comment $comment)
+    {
+        return $this->likes()->where('likeable_id', $comment->id)->where('likeable_type', Comment::class)->exists();
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
+    }
+
+    public function isOwner(): bool
+    {
+        return $this->role === 'owner';
+    }
+
+    public function isUser(): bool
+    {
+        return $this->role === 'user';
+    }
+
+    public function isGuest(): bool
+    {
+        return $this->role === 'guest';
     }
 }
