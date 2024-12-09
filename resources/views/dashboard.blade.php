@@ -14,15 +14,15 @@
         
         <!-- Notifications Section -->
         <h2 class="text-2xl font-semibold mb-4">Notifications</h2>
-        <form action="{{ route('notifications.read') }}" method="POST">
-            @csrf
-            <button type="submit" class="text-blue-600 hover:underline">Mark all as read</button>
-        </form>
-
+        
         <div class="flex justify-between">
             <!-- New Notifications (Unread) on the Left -->
             <div class="w-1/2 pr-4">
                 <h3 class="text-xl font-semibold mb-2">New Notifications</h3>
+                <form action="{{ route('notifications.read') }}" method="POST">
+                    @csrf
+                    <button type="submit" class="text-blue-600 hover:underline">Mark all as read</button>
+                </form>
                 <div class="bg-white p-4 border rounded-lg shadow-sm mb-4">
                     @forelse(auth()->user()->unreadNotifications as $notification)
                         <div class="notification mb-4">
@@ -31,10 +31,32 @@
                                     <a href="{{ route('user.dashboard', $notification->data['liked_by_id']) }}" class="text-blue-600 hover:underline">
                                         {{ $notification->data['liked_by_name'] }}
                                     </a>
-                                    liked your comment on the post 
+                                    liked your post: 
                                     <a href="{{ route('posts.show', $notification->data['post_id']) }}" class="text-blue-600 hover:underline">
-                                        "{{ $notification->data['post_title'] }}"
-                                    </a>.
+                                        {{ $notification->data['post_title'] }}.
+                                    </a>
+                                </p>
+                            @elseif (isset($notification->data['action']) && $notification->data['action'] === 'comment')
+                                <p>
+                                    Your post
+                                    <a href="{{ route('posts.show', $notification->data['post_id']) }}" class="text-blue-600 hover:underline">
+                                        {{ $notification->data['post_title'] }}
+                                    </a>
+                                    has a new comment by
+                                    <a href="{{ route('user.dashboard', $notification->data['commented_by_id']) }}" class="text-blue-600 hover:underline">
+                                        {{ $notification->data['commented_by_name'] }}.
+                                    </a>
+                                     
+                                </p>
+                            @elseif (isset($notification->data['action']) && $notification->data['action'] === 'comment-like')
+                                <p>
+                                    <a href="{{ route('user.dashboard', $notification->data['commented_by_id']) }}" class="text-blue-600 hover:underline">
+                                        {{ $notification->data['commented_by_name'] }}.
+                                    </a>
+                                    liked your comment on
+                                    <a href="{{ route('posts.show', $notification->data['post_id']) }}" class="text-blue-600 hover:underline">
+                                        {{ $notification->data['post_title'] }}.
+                                    </a>
                                 </p>
                             @endif
                             <small class="text-gray-500">{{ $notification->created_at->diffForHumans() }}</small>
@@ -47,7 +69,17 @@
 
             <!-- Past Notifications (Read) on the Right -->
             <div class="w-1/2 pl-4">
+
                 <h3 class="text-xl font-semibold mb-2">Past Notifications</h3>
+                
+                <!-- Clear All Button -->
+                <form method="POST" action="{{ route('notifications.clearAll') }}">
+                    @csrf
+                    <button type="submit" class="text-blue-600 hover:underline">
+                        Clear All Notifications
+                    </button>
+                </form>
+
                 <div class="bg-white p-4 border rounded-lg shadow-sm mb-4">
                     @forelse(auth()->user()->readNotifications as $notification)
                         <div class="notification mb-4">
@@ -56,10 +88,32 @@
                                     <a href="{{ route('user.dashboard', $notification->data['liked_by_id']) }}" class="text-blue-600 hover:underline">
                                         {{ $notification->data['liked_by_name'] }}
                                     </a>
-                                    liked your comment on the post 
+                                    liked your post: 
                                     <a href="{{ route('posts.show', $notification->data['post_id']) }}" class="text-blue-600 hover:underline">
-                                        "{{ $notification->data['post_title'] }}"
-                                    </a>.
+                                        {{ $notification->data['post_title'] }}.
+                                    </a>
+                                </p>
+                            @elseif (isset($notification->data['action']) && $notification->data['action'] === 'comment')
+                                <p>
+                                    Your post
+                                    <a href="{{ route('posts.show', $notification->data['post_id']) }}" class="text-blue-600 hover:underline">
+                                        {{ $notification->data['post_title'] }}
+                                    </a>
+                                    has a new comment by
+                                    <a href="{{ route('user.dashboard', $notification->data['commented_by_id']) }}" class="text-blue-600 hover:underline">
+                                        {{ $notification->data['commented_by_name'] }}.
+                                    </a>
+                                     
+                                </p>
+                            @elseif (isset($notification->data['action']) && $notification->data['action'] === 'comment-like')
+                                <p>
+                                    <a href="{{ route('user.dashboard', $notification->data['commented_by_id']) }}" class="text-blue-600 hover:underline">
+                                        {{ $notification->data['commented_by_name'] }}.
+                                    </a>
+                                    liked your comment on
+                                    <a href="{{ route('posts.show', $notification->data['post_id']) }}" class="text-blue-600 hover:underline">
+                                        {{ $notification->data['post_title'] }}.
+                                    </a>
                                 </p>
                             @endif
                             <small class="text-gray-500">{{ $notification->created_at->diffForHumans() }}</small>

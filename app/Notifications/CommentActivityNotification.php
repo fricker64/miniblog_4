@@ -11,15 +11,15 @@ class CommentActivityNotification extends Notification
     use Queueable;
 
     protected $comment;
-    protected $action;
+    protected $type;
 
     /**
      * Create a new notification instance.
      */
-    public function __construct(Comment $comment, $action)
+    public function __construct(Comment $comment, $type)
     {
         $this->comment = $comment;
-        $this->action = $action;
+        $this->type = $type;
     }
 
     /**
@@ -35,14 +35,26 @@ class CommentActivityNotification extends Notification
      */
     public function toDatabase($notifiable)
     {
-        return [
+        $data = [
             'comment_id' => $this->comment->id,
-            'post_id' => $this->comment->post_id,
+            'post_id' => $this->comment->post->id,
             'post_title' => $this->comment->post->title,
-            'action' => $this->action,
-            'liked_by_id' => auth()->id(), // Include the user ID
-            'liked_by_name' => auth()->user()->name, // Include the user name
+            'action' => $this->type,
         ];
+
+        // Handling the 'comment-like' case
+        if ($this->type == 'comment-like') {
+            $data['liked_by_id'] = auth()->id();
+            $data['liked_by_name'] = auth()->user()->name;
+        }
+
+        // Handling the 'comment' case
+        if ($this->type == 'comment') {
+            $data['commented_by_id'] = $this->comment->user->id;
+            $data['commented_by_name'] = $this->comment->user->name;
+        }
+
+        return $data;
     }
 
 }

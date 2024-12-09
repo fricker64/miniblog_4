@@ -27,10 +27,10 @@ class ProfileController extends Controller
     /**
      * Display the user's profile form.
      */
-    public function show($id)
+    public function show()
     {
         // Retrieve the user by the ID
-        $user = User::findOrFail($id);
+        $user = auth()->user();
 
         // Return the profile view with the specific user
         return view('profile.show', [
@@ -56,7 +56,7 @@ class ProfileController extends Controller
         $request->user()->save();
 
         // Redirect back to the profile edit page with a success message
-        return Redirect::route('profile.edit')->with('status', 'profile-updated');
+        return Redirect::route('profile.show')->with('status', 'profile-updated');
     }
 
     public function updatePassword(Request $request): RedirectResponse
@@ -73,7 +73,7 @@ class ProfileController extends Controller
             'password' => Hash::make($request->password),
         ]);
 
-        return Redirect::route('profile.edit')->with('status', 'profile-updated');
+        return Redirect::route('profile.show')->with('status', 'profile-updated');
     }
 
     /**

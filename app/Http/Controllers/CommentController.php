@@ -25,7 +25,8 @@ class CommentController extends Controller
             'post_id' => $post->id,
         ]);
 
-        $comment->user->notify(new CommentActivityNotification($comment, 'comment'));
+        // notify author of post about new comment
+        $post->user->notify(new CommentActivityNotification($comment, 'comment'));
     
         if ($request->ajax()) {
             
@@ -54,10 +55,10 @@ class CommentController extends Controller
 
             // Notify the comment author
             if ($comment->user_id !== $user->id) { // Avoid notifying yourself
-                $comment->user->notify(new CommentActivityNotification($comment, 'like'));
             }
         }
-
+        
+        $comment->user->notify(new CommentActivityNotification($comment, 'comment-like'));
         return response()->json(['likes_count' => $comment->likes()->count()]);
     }
 

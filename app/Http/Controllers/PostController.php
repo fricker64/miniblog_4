@@ -130,4 +130,21 @@ class PostController extends Controller
         return redirect()->route('posts.show', $post->id)->with('success', 'Post updated successfully!');
     }
 
+    /**
+     * Remove the specified post from the database.
+     */
+    public function destroy(Post $post)
+    {
+        // Check if the currently authenticated user owns the post
+        if (auth()->id() !== $post->user_id) {
+            abort(403, 'Unauthorized action.');
+        }
+
+        // Delete the post
+        $post->delete();
+
+        // Redirect back with a success message
+        return redirect()->route('dashboard')->with('status', 'Post deleted successfully.');
+    }
+
 }

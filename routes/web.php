@@ -31,6 +31,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::post('/dashboard', [DashboardController::class, 'store'])->name('dashboard.store');
     Route::post('/notifications/read', [NotificationController::class, 'markAllAsRead'])->name('notifications.read');
+    Route::post('/notifications/clear', [NotificationController::class, 'clearAll'])->name('notifications.clearAll');
     
     Route::get('/forums/create', [ForumController::class, 'create'])->name('forums.create');
     Route::post('/forums', [ForumController::class, 'store'])->name('forums.store');    
@@ -40,8 +41,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/posts', [PostController::class, 'store'])->name('posts.store');
     Route::post('/posts/{post}/like', [PostController::class, 'like'])->name('posts.like');
     Route::put('/posts/update/{post}', [PostController::class, 'update'])->name('posts.update');
-    Route::post('/posts/{post}/comments', [CommentController::class, 'store'])->name('comments.store');
+    Route::delete('/posts/{post}', [PostController::class, 'destroy'])->name('posts.destroy');
     
+    Route::post('/posts/{post}/comments', [CommentController::class, 'store'])->name('comments.store');
     Route::post('/comments/{comment}/like', [CommentController::class, 'like'])->name('comments.like');
     Route::get('/comments/edit/{comment}', [CommentController::class, 'edit'])->name('comments.edit');
     Route::get('/comments/{id}', [CommentController::class, 'show'])->name('comments.show');
@@ -53,11 +55,11 @@ Route::middleware('auth')->group(function () {
     Route::put('/profile/email', [ProfileController::class, 'updateEmail'])->name('profile.updateEmail');
     Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.updatePassword');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-    Route::get('/profile/{id}', [ProfileController::class, 'show'])->name('profile.show');
+    Route::get('/profile', [ProfileController::class, 'show'])->name('profile.show');
 });
 
 
-use App\Http\Controllers\UserController;
+//use App\Http\Controllers\UserController;
 
 /************  USER ROUTES *************/
 // Route::middleware(['auth'])->group(function () {

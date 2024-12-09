@@ -28,5 +28,20 @@
 
         <button type="submit" class="bg-blue-600 text-white py-2 px-4 rounded-lg w-full mt-4 hover:bg-blue-700">Update Post</button>
     </form>
+    
+    <!-- Delete Post Form -->
+    <div class="mt-6 bg-white overflow-hidden shadow sm:rounded-lg">
+        
+        <form method="POST" action="{{ route('posts.destroy', $post->id) }}">
+            @csrf
+            @method('DELETE')
+
+            <div class="px-4 py-3 text-left ">
+                <button type="submit" class="inline-flex justify-center py-2 px-4 text-sm font-medium text-red-600 bg-white border border-transparent rounded-md shadow-sm hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500">
+                    Delete Post
+                </button>
+            </div>
+        </form>
+    </div>
 </div>
 @endsection

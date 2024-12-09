@@ -11,7 +11,7 @@ class PostActivityNotification extends Notification
     use Queueable;
 
     protected $post;
-    protected $type; // 'like' or 'comment'
+    protected $type; // 'like'
 
     /**
      * Create a new notification instance.
@@ -19,7 +19,7 @@ class PostActivityNotification extends Notification
     public function __construct(Post $post, $type)
     {
         $this->post = $post;
-        $this->type = $type; // 'like' or 'comment'
+        $this->type = $type; // 'like'
     }
 
     /**
@@ -42,7 +42,7 @@ class PostActivityNotification extends Notification
             'liked_by_id' => auth()->id(),
             'liked_by_name' => auth()->user()->name,
         ];
-    
+
         return $data;
     }
 }
